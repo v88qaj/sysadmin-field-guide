@@ -471,11 +471,20 @@ function Measure-BatMtu($Pings, [ipaddress]$Address, $Fact, [int]$TimeoutMs) {
     if (@($first | Where-Object { $_.mtu -eq 1500 -and $_.state -eq 'ok' })) { $Fact.mtu = 1500; return }
     $sizes = 1500, 1492, 1480, 1460, 1440, 1420, 1400, 1380, 1360, 1340, 1320, 1300, 1280, 1200, 1000, 576
     $all = @(Read-BatPing (Start-BatPing $Address $sizes $TimeoutMs) $TimeoutMs)
-    $passed = @($all | Where-Object { $_.state -eq 'ok' } | ForEach-Object { $_.mtu })                # $sizes is in descending order
+    $passed = 0
+    $next = $null                                                                  # the smallest size that did not pass
+    foreach ($one in $all) {                                                       # from the largest to the smallest
+        if ($one.state -eq 'ok') { $passed = $one.mtu; break }
+        $next = $one
+    }
     if (-not $passed) { return }                                                   # answers only small pings: says nothing
-    $Fact.mtu = $passed[0]
-    # Too-big packets that vanish without a message are what breaks connections
-    $Fact.mtuSilent = $Fact.mtu -lt 1500 -and -not @($first + $all | Where-Object { $_.state -eq 'toobig' })
+    $Fact.mtu = $passed
+    if ($next -and $next.state -eq 'silent') {
+        # Packets that vanish without a message are what breaks connections. Larger sizes do not count: this computer
+        # itself may report them. Routers limit their messages, so ask once more before believing in the silence.
+        $again = Read-BatPing (Start-BatPing $Address $next.mtu $TimeoutMs) $TimeoutMs
+        if ($again.state -eq 'ok') { $Fact.mtu = $next.mtu } else { $Fact.mtuSilent = $again.state -eq 'silent' }
+    }
 }
 
 # Open the connection to the proxy and ask it for the target. Returns the open connection if it agrees.
@@ -825,10 +834,10 @@ function Get-BatVerdict($F, $State) {
             return New-BatVerdict 'dns-filter' 'yes' 'Your DNS does not resolve names that exist.' "$($F.host) exists, but your DNS servers ($list) do not resolve it." $network 'Check DNS filtering and the forwarders of the DNS servers.'
         }
         if ('nxdomain' -in $statuses -or 'nodata' -in $statuses) {
-            if ($F.publicDns -eq 'nxdomain') {
-                return New-BatVerdict 'dns-noname' 'unsure' 'Some names do not exist, neither in your DNS nor in the public one.' "$($F.host) does not exist, neither in your DNS nor in the public one." $owner 'Check the spelling. If it is an internal name, you may need the VPN or the company network.'
+            if ($F.publicDns -in 'nxdomain', 'nodata') {
+                return New-BatVerdict 'dns-noname' 'unsure' 'Some names have no address, neither in your DNS nor in the public one.' "$($F.host) has no address, neither in your DNS nor in the public one." $owner 'Check the spelling. If it is an internal name, you may need the VPN or the company network.'
             }
-            return New-BatVerdict 'dns-noname' 'unsure' 'The DNS servers answer, but do not know some names.' "Your DNS servers answer, but say that $($F.host) does not exist." $owner 'Check the spelling. If it is an internal name, you may need the VPN or the company network.'
+            return New-BatVerdict 'dns-noname' 'unsure' 'The DNS servers answer, but have no address for some names.' "Your DNS servers answer, but have no address for $($F.host)." $owner 'Check the spelling. If it is an internal name, you may need the VPN or the company network.'
         }
         if ('servfail' -in $statuses -or 'refused' -in $statuses) {
             return New-BatVerdict 'dns-fail' 'unsure' 'The DNS servers answer with an error.' "Your DNS servers ($list) answer with an error for $($F.host)." $network 'Check their forwarders. If other names work, the DNS of that domain may be broken.'
@@ -1080,7 +1089,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:8px 0 
         $out.Add("<section class=`"t`"><h3>$(& $e $t.target)$(if ($t.label) { " <span>$(& $e $t.label)</span>" })</h3><ol>")
         foreach ($s in $t.steps) { $out.Add("<li class=`"$(if ($s.ok) { 'good' } else { 'fail' })`"><b>$(& $e $s.name)</b>$(& $e $s.text)</li>") }
         $out.Add('</ol>')
-        if ($t.cause -ne 'ok') { $out.Add("<p>$(& $e $t.summary) $(& $e $t.next)</p>") }
+        if ($t.cause -ne 'ok') { $out.Add("<p>$(& $e $t.summary)$(if ($t.next -ne $Report.next) { ' ' + (& $e $t.next) })</p>") }
         $rows = [ordered]@{
             'Proxy' = $t.proxy
             'Addresses' = if ($t.connections) { @($t.connections | ForEach-Object { "$($_.address) ($(if ($_.state -eq 'ok') { "$($_.ms) ms" } else { $_.state }))" }) -join ', ' } else { $t.addresses -join ', ' }
@@ -1139,7 +1148,8 @@ try {
     if (-not $facts -and -not $Preset) { $Preset = 'Microsoft365' }
     if ($Preset) { $facts += @($BatPresets[$Preset] | ForEach-Object { ConvertTo-BatTarget $_[1] $_[0] $true }) }
     if ($Tenant) { $facts += ConvertTo-BatTarget "$Tenant.sharepoint.com" 'SharePoint' $false }
-    $facts = @($facts | Group-Object { $_.name } | ForEach-Object { $_.Group[0] })
+    $names = [Collections.Generic.HashSet[string]]::new()
+    $facts = @($facts | Where-Object { $names.Add($_.name) })                         # no duplicates, same order
 
     # Fail on a bad output path before the checks, not after
     $files = @{}

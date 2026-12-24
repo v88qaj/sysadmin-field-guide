@@ -8,6 +8,7 @@ My toolbox for IT administration: tools I build to monitor, clean up and secure 
 |---|---|---|---|
 | [**Termite**](tools/termite/) | Which FortiGate policies are dead wood? Finds policies that never match, any-to-any rules and unused ones, offline from a backup. | Python 3.9+, nothing to install | [![Termite tests](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/termite.yml/badge.svg?branch=main)](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/termite.yml) |
 | [**Vulture**](tools/vulture/) | Which of my software is exposed to vulnerabilities already used in attacks? Compares versions, Windows builds included, and says what to update first. The inventory never leaves your machine. | Python 3.9+ and PowerShell 5.1+, nothing to install | [![Vulture tests](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/vulture.yml/badge.svg?branch=main)](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/vulture.yml) |
+| [**Bat**](tools/bat/) | Is it the network? Follows the path to each service (DNS, proxy, TCP, TLS, packet size) and says where it breaks and who can fix it, in seconds. | PowerShell 5.1 or 7, nothing to install | [![Bat tests](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/bat.yml/badge.svg?branch=main)](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/bat.yml) |
 | [**emergency-access**](https://github.com/v88qaj/entra-identity-labs/tree/main/labs/emergency-access) | How do I create an Entra break-glass account properly? Changes the tenant: creates the account and excludes its group from every Conditional Access policy. Supports `-WhatIf`. | PowerShell 7.4+, Microsoft Graph | Lab tenant, 2026-12-11 |
 
 [![Termite report on the demo configuration](tools/termite/docs/report.png)](tools/termite/)
@@ -42,6 +43,7 @@ Always read a tool's code and permissions before you run it, and start in a test
 
 | Question | Where to look |
 |---|---|
+| Is it the network, or the service? | [Bat](tools/bat/). For the quality of the connection to Microsoft 365 (latency, front doors, Teams audio), the [Microsoft 365 connectivity test](https://connectivity.m365.cloud.microsoft) |
 | Which FortiGate policies can I safely remove? | [Termite](tools/termite/), and the guide [Cleaning up FortiGate policies](guides/fortigate-policy-cleanup.md): what a backup can and cannot tell you, other analysers, and a removal sequence that can be undone |
 
 ## What gets in

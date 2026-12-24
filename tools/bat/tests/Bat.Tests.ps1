@@ -221,6 +221,29 @@ Describe 'Verdict' {
     }
 }
 
+Describe 'Packet size' {
+    BeforeAll {
+        # Replace the real pings with a path that behaves in a given way
+        function Start-BatPing($Address, [int[]]$Mtu, $TimeoutMs) { $Mtu }
+        function Read-BatPing($Pings, $TimeoutMs) {
+            foreach ($size in $Pings) { @{ mtu = $size; state = if ($size -le $Path) { 'ok' } elseif ($size -gt $Local -or $Reported) { 'toobig' } else { 'silent' } } }
+        }
+    }
+    It 'path <Path>, adapter <Local>, reported <Reported>' -TestCases @(
+        @{ Path = 1500; Local = 1500; Reported = $true; Mtu = 1500; Silent = $false }
+        @{ Path = 1400; Local = 1500; Reported = $true; Mtu = 1400; Silent = $false }
+        @{ Path = 1400; Local = 1500; Reported = $false; Mtu = 1400; Silent = $true }
+        @{ Path = 1360; Local = 1400; Reported = $false; Mtu = 1360; Silent = $true }
+        @{ Path = 1400; Local = 1400; Reported = $false; Mtu = 1400; Silent = $false }
+        @{ Path = 100; Local = 1500; Reported = $false; Mtu = 0; Silent = $false }
+    ) {
+        $fact = New-Fact @{ mtu = 0 }
+        Measure-BatMtu @(60, 60, 1500) '10.0.0.1' $fact 100
+        $fact.mtu | Should -Be $Mtu
+        $fact.mtuSilent | Should -Be $Silent
+    }
+}
+
 # A small model of a network, written without looking at the verdict. It breaks one thing at random, works out
 # what the probes would see, and checks who gets the blame.
 Describe 'Random faults' {

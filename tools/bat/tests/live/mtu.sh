@@ -43,6 +43,11 @@ echo "== The same link, but the messages are filtered: large packets vanish"
 for n in r1 r2; do ip netns exec $n iptables -A OUTPUT -p icmp --icmp-type fragmentation-needed -j DROP; done
 check "black hole" mtu yes
 [ "$(jq -r '.targets[0].largestPacket' "$work/mtu.json")" = 1400 ] || { echo "FAILED: wrong size"; exit 1; }
+echo "== The same, on a computer that already has a smaller limit of its own, as with a VPN adapter"
+ip link set dev bat0 mtu 1450
+check "black hole behind a VPN" mtu yes
+[ "$(jq -r '.targets[0].largestPacket' "$work/mtu.json")" = 1400 ] || { echo "FAILED: wrong size"; exit 1; }
+ip link set dev bat0 mtu 1500
 echo "== Port filtered on the path, server on"
 ip netns exec r2 iptables -A FORWARD -p tcp --dport 8443 -j DROP
 check "filtered port" tcp-filtered yes
