@@ -192,7 +192,8 @@ class Names(unittest.TestCase):
 
     def test_similar_names_are_not_confused(self):
         for vendor, product in (("Google LLC", "Google Drive"), ("Microsoft Corporation", "Microsoft Edge Update"),
-                                ("Someone Else", "Teams"), ("Acme", "FortiOS"), ("Microsoft Corporation", "Office 16 "
+                                ("Someone Else", "Teams"), ("Acme", "FortiOS"), ("Microsoft Corporation", "Microsoft .NET SDK 11.0.101 (x64)"),
+                                ("Microsoft Corporation", "Microsoft ASP.NET Core 8.0.34 Targeting Pack (x64)"), ("Microsoft Corporation", "Office 16 "
                                  "Click-to-Run Extensibility Component"), ("", "Some Chrome Extension")):
             self.assertEqual(self.key(vendor, product), [], product)
 
@@ -256,6 +257,10 @@ class Inventory(unittest.TestCase):
     def test_other_column_names(self):
         raw = b"ApplicationName,ApplicationPublisher,ApplicationVersion,DeviceName\nFirefox,Mozilla,1.0,PC9\n"
         self.assertEqual(self.read(raw), [Item("PC9", "Mozilla", "Firefox", "1.0", "")])
+
+    def test_dotnet_version_comes_from_the_name(self):
+        raw = b"product,version\nMicrosoft .NET Runtime - 8.0.34 (x64),64.136.61665\nGoogle Chrome,1.2.3.4\n"
+        self.assertEqual([i.version for i in self.read(raw)], ["1.2.3.4", "8.0.34"])
 
     def test_unusable_files(self):
         for raw in (b"a,b\n1,2\n", b"product,version\n"):

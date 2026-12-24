@@ -265,6 +265,12 @@ def _read_text(path):
         return raw.decode("cp1252", errors="replace")
 
 
+def _shown_version(product, version):
+    """.NET installers register an internal number (64.136.61665); the real one, 8.0.34, is in the name."""
+    named = re.match(r"Microsoft (?:\.NET|ASP\.NET Core|Windows Desktop)\b.*?\b(\d+\.\d+\.\d+)\b", product)
+    return named.group(1) if named else version
+
+
 def read_inventory(paths):
     """Read one or more CSV files, or folders of CSV files."""
     files = []
@@ -284,8 +290,8 @@ def read_inventory(paths):
         for row in reader:
             value = {k: (row.get(c) or "").strip() if c else "" for k, c in columns.items()}
             if value["product"]:
-                items.add(Item(value["host"] or path.stem, value["vendor"], value["product"], value["version"],
-                               value["platform"].lower()))
+                items.add(Item(value["host"] or path.stem, value["vendor"], value["product"],
+                               _shown_version(value["product"], value["version"]), value["platform"].lower()))
     if not items:
         raise VultureError("The inventory is empty.")
     return sorted(items)
@@ -332,8 +338,9 @@ _NAMES = [(re.compile(pattern), keys) for pattern, keys in (
     (r"^node\.?js\b", ["nodejs:node.js"]),
     (r"^apache tomcat\b", ["apache:tomcat"]),
     (r"^apache http server\b", ["apache:http_server"]),
-    (r"^microsoft \.net (runtime|sdk|host)\b", ["microsoft:.net"]),
-    (r"^microsoft asp\.net core\b", ["microsoft:asp.net_core"]),
+    # Not the SDKs: they number their releases differently and install these runtimes separately.
+    (r"^microsoft (\.net|windows desktop) runtime\b", ["microsoft:.net"]),
+    (r"^microsoft asp\.net core (runtime|\d[\d.]* shared framework)\b", ["microsoft:asp.net_core"]),
     (r"^visual studio .*\b(2017|2019|2022|2026)\b", ["microsoft:visual_studio_{}"]),
     (r"^microsoft exchange server\b.*\bsubscription\b", ["microsoft:exchange_server_subscription_edition"]),
     (r"^microsoft exchange server\b", ["microsoft:exchange_server"]),
@@ -683,7 +690,8 @@ def to_text(report):
     if report.safe:
         out.append(f"OK       {_count(len(report.safe), 'product')} in the catalogue, already in a fixed version.")
     if report.unknown:
-        out.append(f"Not recognised: {_count(len(report.unknown), 'product')} by vendors in the catalogue. See the report.")
+        out.append(f"Not compared: {_count(len(report.unknown), 'other name')} from vendors in the catalogue, mostly "
+                   "components. The HTML report lists them.")
     return "\n".join(out + [f"Warning: {w}" for w in warnings(report)])
 
 
@@ -760,8 +768,8 @@ def to_html(report):
                 for r in report.safe]
         out.append("</table></div>")
     if report.unknown:
-        out.append(f"<h2>Not recognised</h2><details><summary>{_count(len(report.unknown), 'product')} by vendors that are in "
-                   "the catalogue. Usually harmless components, but Vulture has not checked them.</summary><ul>")
+        out.append(f"<h2>Not compared</h2><details><summary>{_count(len(report.unknown), 'name')} from vendors in "
+                   "the catalogue that Vulture does not recognise. Mostly components.</summary><ul>")
         out += [f"<li>{e(name)} ({e(vendor)}), {_count(hosts, 'host')}</li>" for vendor, name, hosts in report.unknown]
         out.append("</ul></details>")
     out.append("<h2>Limits of this report</h2><ul>"
