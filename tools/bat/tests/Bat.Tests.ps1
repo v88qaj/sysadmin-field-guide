@@ -339,6 +339,11 @@ Describe 'Output' {
         (Get-Content -Raw (Join-Path $folder 'r.json') | ConvertFrom-Json).targets.Count | Should -Be 2
         Join-Path $folder 'r.html' | Should -Exist
     }
+    It 'accepts targets separated by commas or spaces, typed in a session' -TestCases @(@{ Typed = 'tcp://127.0.0.1:1, tcp://127.0.0.1:2' }, @{ Typed = 'tcp://127.0.0.1:1 tcp://127.0.0.1:2' }) {
+        $json = Join-Path $TestDrive "$([guid]::NewGuid()).json"
+        $null = & $Shell -NoProfile -ExecutionPolicy Bypass -Command "& '$BatFile' $Typed -NoProxy -Json '$json'"
+        @((Get-Content -Raw $json | ConvertFrom-Json).targets | ForEach-Object { $_.target }) -join ' ' | Should -Be '127.0.0.1:1 127.0.0.1:2'
+    }
     It 'returns 2 and one line when it cannot run: <Arguments>' -TestCases @(
         @{ Arguments = @('ftp://x') }, @{ Arguments = @('-TargetFile', 'missing.txt') }, @{ Arguments = @('x', '-Proxy', 'http://p', '-NoProxy') }
     ) {

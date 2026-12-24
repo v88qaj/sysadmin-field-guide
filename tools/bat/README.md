@@ -6,7 +6,7 @@
 
 - **An answer, not a list of tests.** YES, NO or NOT SURE. When two causes look the same from your computer, Bat says so instead of guessing.
 - **Tells apart what is often confused:** a closed port and a filtered one, a DNS server that is down and a name it blocks, an expired certificate and a wrong clock, a slow service and a VPN that loses large packets.
-- **Fast.** It checks everything in parallel. On a Windows Server test machine, four services took about 1 second, against more than 4 with `Test-NetConnection`; one address that never answers took 4 seconds, against 26.
+- **Fast.** It checks everything in parallel. On a Windows Server test machine, four services took about 1 second, against about 4 with `Test-NetConnection`; one address that never answers took 4 seconds, against 26.
 - **Works when the network does not.** One file, Windows PowerShell 5.1 or PowerShell 7, nothing to install or download.
 - **Safe to run.** It changes nothing, needs no administrator rights and never sends credentials.
 
@@ -37,7 +37,7 @@ Check your own services, and save a report:
 | `-Tenant contoso` | Add `contoso.sharepoint.com` to Microsoft 365 |
 | `-Proxy URL`, `-NoProxy` | Use another proxy, or none |
 | `-PublicDns 1.1.1.1` | Compare your own names with a public DNS server too |
-| `-TimeoutMs 4000` | Wait at each step. Below 3000, Windows cannot tell a closed port from a filtered one |
+| `-TimeoutMs 4000` | Wait at each step. Below 3000, a closed port can look like a filtered one, because Windows retries for 2 seconds |
 | `-Html FILE`, `-Json FILE`, `-PassThru` | Save a report, or return an object |
 
 The exit code is 0 when the check completes, whatever the answer, and 2 when it cannot run.
@@ -80,6 +80,6 @@ The report describes your network: keep it private.
 Invoke-Pester tests
 ```
 
-They need Pester 5 and run in Windows PowerShell 5.1 and PowerShell 7 at every change. Local servers fail in every way listed above, and a model with 1,500 random faults checks that Bat never blames the wrong side.
+They need Pester 5 and run in Windows PowerShell 5.1 and PowerShell 7 at every change. Local servers fail on purpose, and a model with 1,500 random faults checks that Bat never blames the wrong side.
 
 A separate live check breaks real machines on purpose: DNS servers that do not answer, a proxy that inspects TLS, a local firewall rule, a wrong clock, and a network that loses large packets. It also compares the built-in names with the list Microsoft publishes.
