@@ -85,7 +85,7 @@ class Rules(unittest.TestCase):
                 (["10.2.9", "h1"], "10.2.9-h1", EXPOSED), (["10.2.9", "h1"], "10.2.9-h5", SAFE),
                 (["10.2.9", "h1"], "10.2.9", CHECK), (["10.2.9", "h1"], "10.2.10", SAFE),
                 (["22.7", "r2.3"], "22.7R2.3", EXPOSED), (["22.7", "r2.3"], "22.7R2.5", SAFE),
-                (["7.0", "update_3c"], "7.0.3", CHECK), (["7.0", "update3"], "7.0.4", SAFE), (["7.0", "update3"], "7.0.2", CHECK),
+                (["7.0", "update_3c"], "7.0.3", CHECK), (["7.0", "update3"], "7.0.3", CHECK), (["7.0", "update3"], "7.0.4", SAFE), (["7.0", "update3"], "7.0.2", CHECK),
                 (["9.0", "r1.0"], "9.1R1", SAFE), ([], "1.0", CHECK)):
             self.assertEqual(judged(rule, version), expected, (rule, version))
 

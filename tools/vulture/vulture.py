@@ -437,23 +437,22 @@ SAFE, CHECK, EXPOSED = 0, 1, 2
 
 
 def _judge_patch_level(version, base, update):
-    """Rules such as 10.2.9 "h1" or 7.0 "3c", where NVD keeps the patch level apart from the version."""
-    numbered = re.fullmatch(r"(?:update_?)?(\d{1,3}[a-z]?)", update)
-    exact, level = _parts(base), _parts("0." + (numbered.group(1) if numbered else update))[1:]
+    """Rules such as 10.2.9 "h1" or 7.0 "update 3c", where NVD keeps the patch level apart from the version."""
+    exact, level = _parts(base), _parts("0." + update)[1:]
     version += ((0, 0),) * (len(exact) - len(version))
     if version[:len(exact)] != exact:
         return SAFE
     extra = version[len(exact):]
-    if extra and level and compare(extra, level) == 0:
-        return EXPOSED
-    # A later patch level in the same notation (h5 after h1, 7.0.4 after update 3) is not the one listed.
-    # An earlier one stays to be checked: NVD often lists only the last affected level.
-    if extra and level and extra[0][0] == level[0][0]:
-        if extra[0][0] == 1 and extra[0] == level[0] and compare(extra, level) > 0:
-            return SAFE
-        if numbered and extra[0][0] == 0 and extra[0] > level[0]:
-            return SAFE
-    return CHECK
+    if not extra or not level:
+        return CHECK
+    if extra[0] == level[0] and extra[0][0] == 1:      # same notation: h1, r2.3, update381
+        order = compare(extra, level)
+        # An earlier level stays to be checked: NVD often lists only the last affected one.
+        return EXPOSED if order == 0 else SAFE if order > 0 else CHECK
+    number = re.match(r"(?:update_?)?(\d{1,3})(?!\d)", update)
+    if number and extra[0][0] == 0 and extra[0][1] > int(number.group(1)):
+        return SAFE                                    # 7.0.4 comes after 7.0 update 3
+    return CHECK                                       # 7.0.3 is update 3, but with which patches?
 
 
 def judge(rules, version, windows=True):
@@ -530,7 +529,7 @@ def _catalogue_version(key, text):
     """Rewrite a version the way NVD writes it. Java 8 Update 381 installs as 8.0.3810.9."""
     java = re.match(r"([5-8])\.0\.(\d+)0(\.\d+)?$", text)
     if key in ("oracle:jre", "oracle:jdk") and java:
-        return f"1.{java.group(1)}.0.{java.group(2)}"
+        return f"1.{java.group(1)}.0update{java.group(2)}"
     return text
 
 
