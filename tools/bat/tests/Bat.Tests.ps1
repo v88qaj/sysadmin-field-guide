@@ -49,6 +49,10 @@ Describe 'Targets' {
         $fact.useTls | Should -Be $Tls
         $fact.web | Should -Be $Web
     }
+    It 'recognises the built-in names when you type them' {
+        (ConvertTo-BatTarget 'https://teams.microsoft.com' '' $false).known | Should -BeTrue
+        (ConvertTo-BatTarget 'teams.contoso.com' '' $false).known | Should -Be $false
+    }
     It 'converts international names' {
         (ConvertTo-BatTarget "b$([char]0xFC)cher.example" '' $false).host | Should -Be 'xn--bcher-kva.example'
     }
@@ -172,6 +176,8 @@ Describe 'Verdict' {
         @{ Case = 'name that nobody knows'; Fact = @{ dns = 'failed'; dnsServers = @(@{ server = '10.0.0.1'; status = 'nxdomain' }); publicDns = 'nxdomain' }; Cause = 'dns-noname'; Answer = 'unsure' }
         @{ Case = 'name sent to 0.0.0.0'; Fact = @{ addresses = @('0.0.0.0'); tcp = 'unreachable'; tls = 'notrun' }; Cause = 'dns-filter'; Answer = 'yes' }
         @{ Case = 'name in the hosts file'; Fact = @{ addresses = @('127.0.0.1'); tcp = 'refused'; tls = 'notrun'; hostsFile = $true }; Cause = 'hosts-file'; Answer = 'no' }
+        @{ Case = 'name in the hosts file, sent to 0.0.0.0'; Fact = @{ dns = 'failed'; hostsFile = $true; dnsServers = @(@{ server = '10.0.0.1'; status = 'found' }) }; Cause = 'hosts-file'; Answer = 'no' }
+        @{ Case = 'DNS filter that answers 0.0.0.0'; Fact = @{ dns = 'failed'; dnsServers = @(@{ server = '10.0.0.1'; status = 'blocked' }) }; Cause = 'dns-filter'; Answer = 'yes' }
         @{ Case = 'server on, port silent'; Fact = @{ tcp = 'timeout'; tls = 'notrun' }; Cause = 'tcp-filtered'; Answer = 'yes' }
         @{ Case = 'no sign of the server'; Fact = @{ tcp = 'timeout'; tls = 'notrun'; ping = 'no' }; Cause = 'tcp-silent'; Answer = 'unsure' }
         @{ Case = 'blocked by local software'; Fact = @{ tcp = 'denied'; tls = 'notrun' }; Cause = 'tcp-denied'; Answer = 'yes' }
@@ -313,6 +319,7 @@ Describe 'Output' {
     It 'returns 2 and one line when it cannot run: <Arguments>' -TestCases @(
         @{ Arguments = @('ftp://x') }, @{ Arguments = @('-TargetFile', 'missing.txt') }, @{ Arguments = @('x', '-Proxy', 'http://p', '-NoProxy') }
     ) {
+        $ErrorActionPreference = 'Continue'                                        # Windows PowerShell turns error output into exceptions
         $text = & $Shell -NoProfile -ExecutionPolicy Bypass -Command "& '$BatFile' $($Arguments -join ' ') 2>&1; exit `$LASTEXITCODE" 2>&1
         $LASTEXITCODE | Should -Be 2
         "$text" | Should -Match '^bat: '

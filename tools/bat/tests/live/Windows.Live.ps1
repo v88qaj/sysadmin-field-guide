@@ -31,6 +31,7 @@ Describe 'A Windows computer' {
         $r.targets.Count | Should -Be 9
         $r.environment.internet | Should -Be 'ok'
         [Math]::Abs($r.environment.clockOffsetSeconds) | Should -BeLessThan 60
+        Write-Host "Trust list: $(@([Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\AutoUpdate', 'EncodedCtl', $null)).Count) bytes"
         foreach ($t in $r.targets) { Write-Host "$($t.target) issuer=[$($t.issuer)] root=$($t.rootCertificate) $($t.tlsVersion) packet=$($t.largestPacket)"; $t.rootCertificate | Should -Be 'public' }
         $r.notes -join ' ' | Should -Not -BeLike '*inspected*'
     }
@@ -134,6 +135,8 @@ Describe 'Faults of the computer and of the local network' {
         $r = Invoke-BatProcess @('nosuchname.github.com', '-PublicDns', '1.1.1.1')
         $r.cause | Should -Be 'dns-noname'
         $r.answer | Should -Be 'unsure'
+        . (Join-Path $Folder 'Bat.ps1')
+        foreach ($server in '1.1.1.1', '8.8.8.8') { Write-Host "public DNS $server says: $((Invoke-BatDnsQuery $server 'nosuchname.github.com' 2000).status)" }
     }
     It 'DNS servers that do not answer' {
         $route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1

@@ -125,7 +125,8 @@ function ConvertTo-BatTarget([string]$Text, [string]$Label, [bool]$Known) {
         }
         default { throw "'$Text' uses an unsupported scheme. Use https, http, tls or tcp." }
     }
-    New-BatFact -HostName $name -Port $port -Tls $tls -Web $web -Known $Known -Label $Label
+    $builtIn = @($BatPresets.Values | ForEach-Object { $_ } | ForEach-Object { $_[1] })
+    New-BatFact -HostName $name -Port $port -Tls $tls -Web $web -Known ($Known -or $name -in $builtIn) -Label $Label
 }
 
 # Everything Bat learns about one target. The probes fill it in, the verdict reads it.
@@ -303,6 +304,9 @@ function Connect-BatAddress([ipaddress[]]$Address, [int]$Port, [int]$TimeoutMs) 
     $limit = $TimeoutMs
     $first = $null
     while ($watch.ElapsedMilliseconds -lt $limit) {
+        $waiting = [Threading.Tasks.Task[]]@(foreach ($one in $tries) { if (-not $one.done) { $one.task } })
+        if (-not $waiting) { break }
+        $null = [Threading.Tasks.Task]::WaitAny($waiting, [int][Math]::Max(1, $limit - $watch.ElapsedMilliseconds))
         foreach ($one in $tries) {
             if ($one.done -or -not $one.task.IsCompleted) { continue }
             $one.done = $true
@@ -312,8 +316,6 @@ function Connect-BatAddress([ipaddress[]]$Address, [int]$Port, [int]$TimeoutMs) 
                 if (-not $first) { $first = $one; $limit = [Math]::Min($limit, $watch.ElapsedMilliseconds + 1500) }
             } else { $one.state = Get-BatFailure $one.task.Exception }
         }
-        if (-not @($tries | Where-Object { -not $_.done })) { break }
-        [Threading.Thread]::Sleep(5)
     }
     foreach ($one in $tries) { if ($one.client -and $one -ne $first) { $one.client.Dispose() } }
     $states = @($tries | ForEach-Object { $_.state })
@@ -360,25 +362,20 @@ function Invoke-BatHttp([IO.Stream]$Stream, [string]$Request, [int]$BodyLimit) {
     @{ code = $code; headers = $headers; body = $body }
 }
 
-# Is this root certificate part of the public trust programme, or was it added by someone?
+# Is this root certificate in the public trust programme of Microsoft, or did someone add it to this computer?
 function Get-BatRootKind([string]$Thumbprint) {
     if ([Environment]::OSVersion.Platform -ne 'Win32NT') { return 'unknown' }
-    # Microsoft RSA and ECC Root Certificate Authority 2017: shipped with Windows, outside the third-party store
+    # Microsoft RSA and ECC Root Certificate Authority 2017
     if ($Thumbprint -in '73A5E64A3BFF8316FF0EDCCC618A906E4EAE4D74', '999A64C37FF47D9FAB95F14769891460EEC4C3C5') { return 'public' }
-    $kind = 'unknown'
-    foreach ($location in 'LocalMachine', 'CurrentUser') {
-        foreach ($name in 'AuthRoot', 'Root') {
-            $store = [Security.Cryptography.X509Certificates.X509Store]::new($name, $location)
-            try {
-                $store.Open('ReadOnly')
-                if ($store.Certificates.Find('FindByThumbprint', $Thumbprint, $false).Count) {
-                    if ($name -eq 'AuthRoot') { return 'public' }
-                    $kind = 'private'
-                }
-            } catch { $null = $_ } finally { $store.Close() }
-        }
-    }
-    $kind
+    # Windows keeps the signed list of the programme in the registry. It contains the thumbprint of every root.
+    $list = [Microsoft.Win32.Registry]::GetValue('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\SystemCertificates\AuthRoot\AutoUpdate', 'EncodedCtl', $null)
+    if ($list -and [BitConverter]::ToString($list).IndexOf(($Thumbprint -replace '(..)(?!$)', '$1-'), [StringComparison]::OrdinalIgnoreCase) -ge 0) { return 'public' }
+    $store = [Security.Cryptography.X509Certificates.X509Store]::new('AuthRoot', 'LocalMachine')
+    try {
+        $store.Open('ReadOnly')
+        if ($store.Certificates.Find('FindByThumbprint', $Thumbprint, $false).Count) { return 'public' }
+    } catch { $null = $_ } finally { $store.Close() }
+    if ($list) { 'private' } else { 'unknown' }                                     # without the list, do not guess
 }
 
 # TLS handshake. Every certificate is accepted so that it can be examined, and nothing is sent afterwards.
@@ -558,7 +555,11 @@ function Invoke-BatProbe($Fact, [string[]]$DnsServer, [string]$PublicDns, [int]$
         $Fact.running = 'dns servers'
         $qualified = $Fact.host.Contains('.')
         if ($DnsServer -and $qualified) {
-            $Fact.dnsServers = @(Invoke-BatDnsQuery $DnsServer $Fact.host 2000 | ForEach-Object { @{ server = $_.server; status = $_.status } })
+            $Fact.dnsServers = @(Invoke-BatDnsQuery $DnsServer $Fact.host 2000 | ForEach-Object {
+                # Windows treats 0.0.0.0 as "not found", but it is the usual answer of a DNS filter
+                $blocked = $_.status -eq 'found' -and -not @($_.addresses | Where-Object { $_ -notmatch '^(0\.0\.0\.0|127\.)' })
+                @{ server = $_.server; status = if ($blocked) { 'blocked' } else { $_.status } }
+            })
         }
         if ($PublicDns -and $qualified) {
             $Fact.publicDns = (Invoke-BatDnsQuery $PublicDns $Fact.host 2000).status
@@ -805,12 +806,16 @@ function Get-BatVerdict($F, $State) {
 
     # DNS
     if ($F.dns -notin 'ok', 'notrun') {
+        if ($F.hostsFile) { return New-BatVerdict 'hosts-file' 'no' 'The hosts file of this computer blocks some names.' "The hosts file of this computer blocks $($F.host)." $pc 'Remove the line from C:\Windows\System32\drivers\etc\hosts.' }
         $statuses = @($F.dnsServers | ForEach-Object { $_.status })
         $list = @($F.dnsServers | ForEach-Object { $_.server }) -join ', '
         $dead = @($F.dnsServers | Where-Object { $_.status -eq 'silent' } | ForEach-Object { $_.server }) -join ', '
         if ($statuses -and -not @($statuses | Where-Object { $_ -ne 'silent' })) {
             $title = if ($statuses.Count -eq 1) { "The DNS server $list does not answer." } else { "None of the DNS servers answers ($list)." }
             return New-BatVerdict 'dns-down' 'yes' $title $title $network 'Check the DNS servers and the path to them. If you are on a VPN, reconnect it.'
+        }
+        if ('blocked' -in $statuses) {
+            return New-BatVerdict 'dns-filter' 'yes' 'Your DNS blocks some names.' "The name $($F.host) is blocked by a DNS filter ($list)." $network "Ask for $($F.host) to be allowed on the DNS filter." 'Ask for the names below to be allowed on the DNS filter.'
         }
         if ('found' -in $statuses) {
             if ($dead) { return New-BatVerdict 'dns-slow' 'yes' "A DNS server does not answer ($dead), so names take too long." "$($F.host) was not resolved in time: the DNS server $dead does not answer, another one does." $network "Repair $dead or remove it from the network settings." }

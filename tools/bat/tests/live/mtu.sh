@@ -8,15 +8,16 @@ cd "$(dirname "$0")/../.."
 work=$(mktemp -d)
 
 for n in r1 r2 server; do ip netns add $n; ip -n $n link set lo up; done
-ip link add here type veth peer name a netns r1
-ip -n r1 link add b type veth peer name a netns r2
-ip -n r2 link add b type veth peer name a netns server
-ip addr add 10.50.0.1/24 dev here; ip link set here up
-ip -n r1 addr add 10.50.0.2/24 dev a; ip -n r1 addr add 10.55.0.1/24 dev b
-ip -n r2 addr add 10.55.0.2/24 dev a; ip -n r2 addr add 10.60.0.1/24 dev b
-ip -n server addr add 10.60.0.2/24 dev a
-for i in "r1 a" "r1 b" "r2 a" "r2 b" "server a"; do set -- $i; ip -n $1 link set $2 up; done
-ip -n r1 link set b mtu 1400; ip -n r2 link set a mtu 1400
+ip link add name bat0 type veth peer name left0 netns r1
+ip -n r1 link add name right0 type veth peer name left0 netns r2
+ip -n r2 link add name right0 type veth peer name left0 netns server
+ip addr add 10.50.0.1/24 dev bat0; ip link set dev bat0 up
+ip -n r1 addr add 10.50.0.2/24 dev left0; ip -n r1 addr add 10.55.0.1/24 dev right0
+ip -n r2 addr add 10.55.0.2/24 dev left0; ip -n r2 addr add 10.60.0.1/24 dev right0
+ip -n server addr add 10.60.0.2/24 dev left0
+ip -n r1 link set dev left0 up; ip -n r1 link set dev right0 mtu 1400 up
+ip -n r2 link set dev left0 mtu 1400 up; ip -n r2 link set dev right0 up
+ip -n server link set dev left0 up
 ip route add 10.60.0.0/24 via 10.50.0.2
 ip -n r1 route add 10.60.0.0/24 via 10.55.0.2
 ip -n r2 route add 10.50.0.0/24 via 10.55.0.1

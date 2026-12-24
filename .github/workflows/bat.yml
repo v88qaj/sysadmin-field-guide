@@ -35,6 +35,8 @@ jobs:
       - name: Code analysis
         if: matrix.os == 'windows-latest' && matrix.shell == 'pwsh'
         run: |
-          $found = Invoke-ScriptAnalyzer Bat.ps1 -Severity Warning, Error
+          # Internal functions that change nothing, and "Tls" read as a plural
+          $notUseful = 'PSUseShouldProcessForStateChangingFunctions', 'PSUseSingularNouns'
+          $found = Invoke-ScriptAnalyzer Bat.ps1 -Severity Warning, Error -ExcludeRule $notUseful
           $found | Format-Table -AutoSize RuleName, Line, Message
           if ($found) { exit 1 }
