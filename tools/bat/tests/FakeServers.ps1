@@ -117,6 +117,7 @@ function New-TestCertificate([string]$Name, $Issuer, [switch]$Authority, [int]$F
         if ([ipaddress]::TryParse($Name, [ref]$address)) { $names.AddIpAddress($address) } else { $names.AddDnsName($Name) }
         $request.CertificateExtensions.Add($names.Build())
     }
+    if ($Authority) { $FromDays -= 30; $ToDays += 30 }                             # it must outlive what it signs
     $from = [DateTimeOffset]::UtcNow.AddDays($FromDays)
     $to = [DateTimeOffset]::UtcNow.AddDays($ToDays)
     if ($Issuer) {
