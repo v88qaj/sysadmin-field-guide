@@ -1,0 +1,36 @@
+# Breaks real machines on purpose (DNS, proxy, TLS inspection, firewall, clock, packet size) and checks the verdict.
+# Kept apart from the tests because it depends on Microsoft 365 and on other public servers.
+name: Bat live check
+
+on:
+  pull_request:
+    paths: ["tools/bat/**", ".github/workflows/bat-live.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: tools/bat
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester tests/live/Windows.Live.ps1 -Output Detailed -CI
+
+  packet-size:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sudo --preserve-env=GITHUB_ACTIONS,PATH tools/bat/tests/live/mtu.sh

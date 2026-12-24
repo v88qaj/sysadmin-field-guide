@@ -1,0 +1,5 @@
+# One target per line, then a label if you want one. Lines like this one are ignored.
+https://erp.contoso.com        ERP
+sql01.contoso.local:1433       ERP database
+tls://dc01.contoso.local:636   Directory (LDAPS)
+tcp://print01.contoso.local:9100  Printer
