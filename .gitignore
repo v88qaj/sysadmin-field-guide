@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Never commit real firewall backups or the reports made from them
+*.conf
+!tools/*/samples/*.conf
+report*.html
+report*.json

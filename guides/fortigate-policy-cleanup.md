@@ -34,7 +34,9 @@ Zero hits does not mean "safe to delete". Rule these out first:
 
 ## Offline analysers
 
-All are **Listed**: chosen from their documentation in December 2026, not run here yet.
+**[Termite](../tools/termite/)** is the one in this repository. It covers everything in the table above except unused objects, and it checks policies covered by several earlier ones together.
+
+The others are **Listed**: chosen from their documentation in December 2026, not run here yet.
 
 | Tool | Why look at it | Licence |
 |---|---|---|
