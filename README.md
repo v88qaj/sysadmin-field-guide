@@ -11,7 +11,7 @@ My toolbox for IT administration: tools I build to monitor, clean up and secure 
 
 [![Termite report on the demo configuration](tools/termite/docs/report.png)](tools/termite/)
 
-Every tool here follows the same rules: one question, read-only unless stated otherwise, the fewest permissions possible, demo data to try it on, and automated tests.
+The tools under `tools/` follow the same rules: one question, read-only unless stated otherwise, the fewest permissions possible, demo data to try them on, and automated tests.
 
 ## How to read an entry
 
