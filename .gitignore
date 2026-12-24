@@ -5,3 +5,5 @@ __pycache__/
 !tools/*/samples/*.conf
 report*.html
 report*.json
+vulture-data.json
+inventory/

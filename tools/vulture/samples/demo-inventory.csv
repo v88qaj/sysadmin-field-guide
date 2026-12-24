@@ -1,0 +1,16 @@
+host,vendor,product,version,platform
+PC-ACCOUNTING-01,Microsoft,Windows 10 Pro 22H2,10.0.19045.5011,windows
+PC-ACCOUNTING-02,Microsoft,Windows 10 Pro 22H2,10.0.19045.5011,windows
+PC-ACCOUNTING-01,Google LLC,Google Chrome,128.0.6613.84,windows
+PC-ACCOUNTING-02,Google LLC,Google Chrome,128.0.6613.84,windows
+PC-SALES-07,Google LLC,Google Chrome,199.0.7000.10,windows
+PC-ACCOUNTING-01,Igor Pavlov,7-Zip 23.01 (x64),23.01,windows
+PC-ACCOUNTING-02,win.rar GmbH,WinRAR 6.11 (64-bit),6.11.0,windows
+PC-SALES-07,Mozilla,Mozilla Firefox ESR (x64 en-US),128.2.0,windows
+PC-ACCOUNTING-01,Adobe,Adobe Acrobat (64-bit),23.003.20201,windows
+PC-ACCOUNTING-02,Microsoft Corporation,Microsoft 365 Apps for enterprise - en-us,16.0.17928.20156,windows
+SRV-FILES,Microsoft,Windows Server 2022 Standard 21H2,10.0.20348.2700,windows
+SRV-BACKUP,Veeam Software Group GmbH,Veeam Backup & Replication,12.1.2.172,windows
+SRV-BACKUP,Microsoft Corporation,Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.38.33135,14.38.33135.0,windows
+fw-hq,Fortinet,FortiOS,7.2.4,
+fw-branch,Fortinet,FortiOS,v7.4.3 build2573,

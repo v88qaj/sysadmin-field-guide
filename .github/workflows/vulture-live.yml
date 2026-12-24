@@ -1,0 +1,36 @@
+# Collects the inventory of a real Windows machine and checks it against freshly downloaded data.
+# Kept apart from the tests because it depends on the CISA, NVD and EPSS servers.
+name: Vulture live check
+
+on:
+  pull_request:
+    paths: ["tools/vulture/**", ".github/workflows/vulture-live.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: tools/vulture
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - run: ./Get-VultureInventory.ps1 -OutputFolder inventory
+      - run: python vulture.py update
+      - run: python vulture.py scan inventory --html report.html --json report.json
+      - name: Show the inventory and what was compared
+        run: |
+          Get-Content inventory/*.csv
+          python -c "import json; r = json.load(open('report.json')); [print(k, [(x['product'], x['version'], len(x['exposed']), len(x['check']), x['already_fixed']) for x in r[k]]) for k in ('exposed', 'to_check', 'up_to_date')]; print(r['not_recognised'])"
