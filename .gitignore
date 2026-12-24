@@ -7,3 +7,5 @@ report*.html
 report*.json
 vulture-data.json
 inventory/
+live-report.html
+testResults.xml

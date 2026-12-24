@@ -1,0 +1,40 @@
+name: Bat tests
+
+on:
+  push:
+    paths: ["tools/bat/**", ".github/workflows/bat.yml"]
+  pull_request:
+    paths: ["tools/bat/**", ".github/workflows/bat.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, shell: powershell }
+          - { os: windows-latest, shell: pwsh }
+          - { os: ubuntu-24.04, shell: pwsh }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: tools/bat
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Test
+        run: |
+          Import-Module Pester -MinimumVersion 5.0
+          $PSVersionTable.PSVersion.ToString()
+          Invoke-Pester tests -Output Detailed -CI
+      - name: Code analysis
+        if: matrix.os == 'windows-latest' && matrix.shell == 'pwsh'
+        run: |
+          $found = Invoke-ScriptAnalyzer Bat.ps1 -Severity Warning, Error
+          $found | Format-Table -AutoSize RuleName, Line, Message
+          if ($found) { exit 1 }
