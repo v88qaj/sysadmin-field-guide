@@ -14,6 +14,7 @@ import ipaddress
 import json
 import re
 import sys
+from bisect import bisect_right
 from collections import namedtuple
 from datetime import date, datetime, timezone
 from functools import lru_cache
@@ -683,8 +684,6 @@ def _can_cover(earlier, later):
     """Do the conditions outside the five main fields allow 'earlier' to cover 'later'?"""
     if not earlier.boxes or not earlier.enabled or earlier.expired:
         return False
-    if any(a.unknown.isdisjoint(b.unknown) for a, b in zip(earlier.boxes[0][:2], later.boxes[0][:2])):
-        return False                                   # no interface in common
     if earlier.schedule not in ("always", later.schedule):
         return False
     if earlier.identity and not (later.identity and later.identity <= earlier.identity):
@@ -718,6 +717,108 @@ def _left_over(boxes, others):
         if len(pieces) > _MAX_PIECES:
             return None, used
     return pieces, used
+
+
+class _Index:
+    """Finds, without comparing every pair, the policies that may share traffic with a given one.
+
+    Each set of policies is an integer with one bit per position in the rule base. The answer
+    may include policies that turn out not to overlap, but it never leaves one out.
+    """
+
+    def __init__(self, policies):
+        self.policies = policies
+        self.covering = self.accepting = 0
+        for i, p in enumerate(policies):
+            if p.boxes and p.enabled and not p.expired:
+                self.covering |= 1 << i
+                if p.action == "accept":
+                    self.accepting |= 1 << i
+        self.dims = [self._build(d) for d in range(5)]
+        self.cache = {}
+
+    def _build(self, d):
+        ranges, unknown, starts = {}, {}, {}
+        for i, policy in enumerate(self.policies):
+            bit = 1 << i
+            for box in policy.boxes:
+                for item in box[d].unknown:
+                    unknown[item] = unknown.get(item, 0) | bit
+                for item in box[d].known:
+                    ranges[item] = ranges.get(item, 0) | bit
+        # The ranges of one policy never overlap, so XOR switches its bit on and off.
+        change = {}
+        for (low, high), mask in ranges.items():
+            starts[low] = starts.get(low, 0) | mask
+            change[low] = change.get(low, 0) ^ mask
+            change[high + 1] = change.get(high + 1, 0) ^ mask
+        points, active, current = sorted(change), [], 0
+        for point in points:
+            current ^= change[point]
+            active.append(current)
+        begins = sorted(starts)
+        size = 1
+        while size < len(begins):
+            size *= 2
+        tree = [0] * (2 * size)                        # tree[n] = union of its two children
+        for i, begin in enumerate(begins):
+            tree[size + i] = starts[begin]
+        for n in range(size - 1, 0, -1):
+            tree[n] = tree[2 * n] | tree[2 * n + 1]
+        dnat = 0
+        for item, mask in unknown.items():
+            if item.kind == "match-vip":
+                dnat |= mask
+        return points, active, begins, tree, size, unknown, dnat
+
+    def _touching(self, d, ranges):
+        """Policies with a known range that meets one of these ranges in dimension d."""
+        points, active, begins, tree, size = self.dims[d][:5]
+        found = 0
+        for low, high in ranges:
+            at = bisect_right(points, low) - 1
+            if at >= 0:
+                found |= active[at]                    # ranges already open at 'low'
+            left, right = bisect_right(begins, low) + size, bisect_right(begins, high) + size
+            while left < right:                        # ranges that start after it
+                if left & 1:
+                    found |= tree[left]
+                    left += 1
+                if right & 1:
+                    right -= 1
+                    found |= tree[right]
+                left //= 2
+                right //= 2
+        return found
+
+    def _meeting(self, d, dim):
+        key = (d, dim)
+        if key not in self.cache:
+            unknown, dnat = self.dims[d][5:]
+            found = self._touching(d, dim.known)
+            for item in dim.unknown:
+                found |= unknown.get(item, 0)
+                if item.kind in ("vip", "match-vip"):
+                    found |= dnat
+                elif item.bound:
+                    found |= self._touching(d, item.bound)
+            self.cache[key] = found
+        return self.cache[key]
+
+    def before(self, position, accepting=False):
+        """Earlier policies that may share traffic with the one at 'position', in order."""
+        found = 0
+        for box in self.policies[position].boxes:
+            mask = (self.accepting if accepting else self.covering) & ((1 << position) - 1)
+            for d in range(5):
+                mask &= self._meeting(d, box[d])
+            found |= mask
+        out = []
+        while found:
+            lowest = found & -found
+            out.append(self.policies[lowest.bit_length() - 1])
+            found ^= lowest
+        return out
 
 
 def find_cover(later, earlier):
@@ -894,6 +995,7 @@ def _analyse_table(report, vdom, scope, global_node, table, version, hits, today
     if missing:
         report.notes.append(f"VDOM {vdom}: no hit counter supplied for policies {', '.join(missing)}.")
 
+    index = _Index(policies)
     dead = set()
     for i, policy in enumerate(policies):
         add = report.findings.append
@@ -908,14 +1010,14 @@ def _analyse_table(report, vdom, scope, global_node, table, version, hits, today
         open_wide = _any_any(policy, wan)
         if open_wide:
             add(open_wide)
-        cover = find_cover(policy, policies[:i]) if policy.boxes else []
+        cover = find_cover(policy, index.before(i)) if policy.boxes else []
         if cover is None:
             report.notes.append(f"Policy {vdom}/{policy.label} is too complex to check for coverage.")
         elif cover:
             add(_never_matches(policy, cover))
             dead.add(policy)
             continue
-        bypass = find_bypass(policy, [p for p in policies[:i] if p not in dead])
+        bypass = find_bypass(policy, [p for p in index.before(i, accepting=True) if p not in dead])
         if bypass:
             add(Finding("bypassed", "medium", policy,
                         f"This policy is meant to block traffic, but {_describe(bypass)} above it "
@@ -1050,6 +1152,7 @@ def to_html(report):
     device = " · ".join(x for x in (report.hostname, report.model,
                                     f"FortiOS {report.version}" if report.version else "") if x)
     out = [f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+           f"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">"
            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
            f"<title>Termite: {e(report.hostname or 'FortiGate')}</title><style>{_STYLE}</style></head><body><main>",
            f'<p class="soft">Termite rule base report{" · " + e(device) if device else ""} · {report.today}</p>',

@@ -4,6 +4,7 @@ import io
 import itertools
 import json
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -300,6 +301,37 @@ class AgainstSimulation(unittest.TestCase):
         self.assertGreater(joint, 20)
 
 
+class Index(unittest.TestCase):
+    """The index only saves time: it must never hide a policy that shares traffic."""
+
+    def test_nothing_is_left_out(self):
+        rng = random.Random(7)
+        places = ["all", "a", "a-low", "a-high", "a-but-low", "site1", "site2", "it", "web"]
+        services = ["ALL", "HTTPS", "HTTPS-src", "PING"]
+        for _ in range(60):
+            rules = [policy(i, srcintf=rng.choice(["in", "dmz", "any"]), srcaddr=rng.choice(places[:-1]),
+                            dstaddr=rng.choice(places), service=rng.choice(services),
+                            action=rng.choice(["accept", None]), match__vip=rng.choice(["enable", None]),
+                            srcaddr__negate=rng.choice(["enable", None, None]),
+                            **({"srcaddr6": "all", "dstaddr6": "doc6"} if rng.random() < .3 else {}))
+                     for i in range(12)]
+            policies = run(*rules).policies
+            index = termite._Index(policies)
+            for i, later in enumerate(policies):
+                near = index.before(i)
+                for other in policies[:i]:
+                    if any(termite.subtract(a, b) is not None for a in later.boxes for b in other.boxes):
+                        self.assertIn(other, near)
+
+
+class Safety(unittest.TestCase):
+    def test_no_network_and_no_other_programs(self):
+        source = (HERE.parent / "termite.py").read_text(encoding="utf-8")
+        used = set(re.findall(r"^(?:import|from) (\w+)", source, re.M))
+        self.assertEqual(used, {"argparse", "bisect", "collections", "csv", "datetime", "functools", "html", "io",
+                                "ipaddress", "json", "pathlib", "re", "sys"})
+
+
 class OtherFindings(unittest.TestCase):
     INTERFACES = 'config system interface\nedit "wan"\nset role wan\nnext\nedit "in"\nnext\nend\n'
 
@@ -427,7 +459,8 @@ class Demo(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             for output in (out, text, data.read_text(encoding="utf-8")):
                 self.assertNotIn("FAKE-SECRET", output)
-            self.assertNotIn("http", text)          # self-contained: nothing is loaded from outside
+            self.assertNotIn("://", text)           # self-contained: nothing is loaded from outside
+            self.assertIn("default-src 'none'", text)
 
     def test_never_overwrites_its_input(self):
         with tempfile.TemporaryDirectory() as folder:

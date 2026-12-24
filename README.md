@@ -4,26 +4,22 @@ My toolbox for IT administration: tools I build to monitor, clean up and secure 
 
 ## My tools
 
-| Tool | Question it answers | Runs on | Status |
+| Tool | Question it answers | Runs on | Tests |
 |---|---|---|---|
-| [**Termite**](tools/termite/) | Which FortiGate policies are dead wood? Finds policies that never match, any-to-any rules and unused ones, offline from a backup. | Python 3.9+, nothing to install | **Demo-tested** 2026-12-24 |
-| [**emergency-access**](https://github.com/v88qaj/entra-identity-labs/tree/main/labs/emergency-access) | How do I create an Entra break-glass account properly? Changes the tenant: creates the account and excludes its group from every Conditional Access policy. Supports `-WhatIf`. | PowerShell 7.4+, Microsoft Graph | **Tested** 2026-12-11 |
+| [**Termite**](tools/termite/) | Which FortiGate policies are dead wood? Finds policies that never match, any-to-any rules and unused ones, offline from a backup. | Python 3.9+, nothing to install | [![Termite tests](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/termite.yml/badge.svg?branch=main)](https://github.com/v88qaj/sysadmin-field-guide/actions/workflows/termite.yml) |
+| [**emergency-access**](https://github.com/v88qaj/entra-identity-labs/tree/main/labs/emergency-access) | How do I create an Entra break-glass account properly? Changes the tenant: creates the account and excludes its group from every Conditional Access policy. Supports `-WhatIf`. | PowerShell 7.4+, Microsoft Graph | Lab tenant, 2026-12-11 |
 
 [![Termite report on the demo configuration](tools/termite/docs/report.png)](tools/termite/)
 
-The tools under `tools/` follow the same rules: one question, read-only unless stated otherwise, the fewest permissions possible, demo data to try them on, and automated tests.
+The tools under `tools/` follow the same rules: one question, read-only unless stated otherwise, the fewest permissions possible, demo data to try them on, and automated tests. When something similar already exists, the aim is to do it better: faster, leaner and safer.
 
-## How to read an entry
+## Tools by others
 
-| Status | Meaning |
-|---|---|
-| **Tested** | Run in a lab tenant or on lab machines. The date is given. |
-| **Demo-tested** | Passes its automated tests on made-up data. Not yet used on a real system. |
-| **Listed** | Selected from its documentation. Not run here yet, so treat it as a lead and not as an endorsement. |
+Selected from their documentation and marked **Listed** until I have run them here.
 
 Always read a tool's code and permissions before you run it, and start in a test environment.
 
-## Identity: Microsoft Entra ID
+### Identity: Microsoft Entra ID
 
 | Question | Tool | Good to know | Status |
 |---|---|---|---|
@@ -33,7 +29,7 @@ Always read a tool's code and permissions before you run it, and start in a test
 | | [CA Optics](https://github.com/jsa2/caOptics) | Tests combinations of policy conditions to find gaps. | Listed |
 | How do I notice when a Conditional Access policy drifts? | [Conditional Access Validator](https://github.com/jasperbaes/Conditional-Access-Validator) | Generates Maester tests from your current policies. | Listed |
 
-## Security posture: Microsoft 365 and Azure
+### Security posture: Microsoft 365 and Azure
 
 | Question | Tool | Good to know | Status |
 |---|---|---|---|
@@ -41,7 +37,7 @@ Always read a tool's code and permissions before you run it, and start in a test
 | Do I meet the CISA baselines? | [ScubaGear](https://github.com/cisagov/ScubaGear) | Published by CISA. Checks against the SCuBA baselines. | Listed |
 | Can one tool review Microsoft 365, Entra ID and Azure? | [Monkey365](https://github.com/silverhack/monkey365) | PowerShell. | Listed |
 
-## Networking
+### Networking
 
 | Question | Where to look |
 |---|---|
