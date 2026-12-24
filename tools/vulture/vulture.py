@@ -646,7 +646,7 @@ def headline(report):
 def advice(result):
     if result.exposed:
         if result.key.startswith("microsoft:windows_") and result.target:
-            return f"Install Windows updates up to build {result.target} or later."
+            return f"Install the pending Windows updates: it needs build {result.target} or later."
         if result.target:
             return f"Update to {'a version after ' if result.after else ''}{result.target}{'' if result.after else ' or later'}."
         return "The data does not name one fixed version. Move to the vendor's latest release and check its advisory."
@@ -654,6 +654,13 @@ def advice(result):
         return ("New advisories no longer mention this Windows release, which usually means it is out of support. "
                 "Plan the upgrade.")
     return "The public data does not say which build is fixed. Confirm that it is receiving updates."
+
+
+def title(result):
+    """Name and version, without repeating a version that is already in the name."""
+    short = re.sub(r"(\.0)+$", "", result.version)
+    named = short and re.search(rf"(?<![\d.]){re.escape(short)}(?![\d])", result.name)
+    return result.name if named or not result.version else f"{result.name} {result.version}"
 
 
 def warnings(report):
@@ -682,11 +689,11 @@ def to_text(report):
     out = [headline(report), ""]
     for r in report.exposed:
         ransomware = sum(report.data["cves"][c]["ransomware"] for c in r.exposed)
-        out += [f"EXPOSED  {r.name} {r.version} on {_count(len(r.hosts), 'host')}: "
+        out += [f"EXPOSED  {title(r)} on {_count(len(r.hosts), 'host')}: "
                 f"{_count(len(r.exposed), 'vulnerability')}" + (f", {ransomware} used by ransomware" if ransomware else ""),
                 f"         {advice(r)}"]
     for r in report.check:
-        out.append(f"CHECK    {r.name} {r.version} on {_count(len(r.hosts), 'host')}. {advice(r)}")
+        out.append(f"CHECK    {title(r)} on {_count(len(r.hosts), 'host')}. {advice(r)}")
     if report.safe:
         out.append(f"OK       {_count(len(report.safe), 'product')} in the catalogue, already in a fixed version.")
     if report.unknown:
@@ -704,7 +711,7 @@ main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}h1{font-size:30px;lin
 h2{font-size:20px;margin:40px 0 12px}p{margin:0 0 8px;max-width:75ch}.soft{color:var(--soft)}
 .f{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 12px}
 .f h3{margin:0 0 4px;font-size:18px;overflow-wrap:anywhere}.do{font-weight:600}.bad{color:var(--bad)}.check{color:var(--check)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;margin-top:8px}
 th,td{text-align:left;padding:6px 12px 6px 0;border-top:1px solid var(--line);vertical-align:top}
 th{color:var(--soft);font-weight:600}td:first-child{white-space:nowrap}.num{text-align:right;font-variant-numeric:tabular-nums}
 summary{cursor:pointer;color:var(--soft)}li{margin:0 0 4px;max-width:75ch}.hosts{overflow-wrap:anywhere}
@@ -725,7 +732,8 @@ def to_html(report):
                '<th class="num">EPSS</th><th>In the catalogue since</th></tr>']
         for c in ids:
             info = cves[c]
-            epss = "-" if info["epss"] is None else f"{info['epss']:.0%}"
+            score = info["epss"]
+            epss = "-" if score is None else "&lt;1%" if score < .01 else "&gt;99%" if score > .99 else f"{score:.0%}"
             out.append(f"<tr><td>{e(c)}</td><td>{e(info['name'])}</td><td>{'Known' if info['ransomware'] else '-'}</td>"
                        f'<td class="num">{epss}</td><td>{e(info["added"])}</td></tr>')
         return "".join(out) + "</table></div>"
@@ -745,7 +753,7 @@ def to_html(report):
             ransomware = sum(cves[c]["ransomware"] for c in r.exposed)
             facts = _count(len(r.exposed), "exploited vulnerability") + (
                 f", {ransomware} used by ransomware" if ransomware else "")
-            out.append(f'<section class="f"><h3>{e(r.name)} {e(r.version)}</h3><p class="bad">{e(facts)}</p>'
+            out.append(f'<section class="f"><h3>{e(title(r))}</h3><p class="bad">{e(facts)}</p>'
                        f'<p class="do">{e(advice(r))}</p><p class="hosts soft">On {e(_hosts(r))}</p>{rows(r.exposed[:5])}')
             if len(r.exposed) > 5:
                 out.append(f"<details><summary>{len(r.exposed) - 5} more</summary>{rows(r.exposed[5:])}</details>")
@@ -754,7 +762,7 @@ def to_html(report):
         out.append("<h2>Check by hand</h2><p>These products are in the catalogue, but the public data cannot settle it "
                    "for the installed version.</p>")
         for r in report.check:
-            out.append(f'<section class="f"><h3>{e(r.name)} {e(r.version)}</h3><p class="do">{e(advice(r))}</p>'
+            out.append(f'<section class="f"><h3>{e(title(r))}</h3><p class="do">{e(advice(r))}</p>'
                        f'<p class="hosts soft">On {e(_hosts(r))}</p>')
             if r.check:
                 newest = max(cves[c]["added"] for c in r.check)

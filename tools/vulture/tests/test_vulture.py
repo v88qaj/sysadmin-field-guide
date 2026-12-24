@@ -145,7 +145,7 @@ class Windows(unittest.TestCase):
         content = data(self.windows("CVE-2026-0001", "10.0.19045.6456", "2026-05-01"),
                        self.windows("CVE-2026-0002", "10.0.20348.4000", "2026-05-01", "windows_server_2022"))
         old = scan(content, ("pc", "Microsoft", "Windows 10 Pro 22H2", "10.0.19045.6000", "windows"))
-        self.assertEqual(vulture.advice(old.exposed[0]), "Install Windows updates up to build 10.0.19045.6456 or later.")
+        self.assertEqual(vulture.advice(old.exposed[0]), "Install the pending Windows updates: it needs build 10.0.19045.6456 or later.")
         self.assertTrue(scan(content, ("pc", "Microsoft", "Windows 10 Pro 22H2", "10.0.19045.6456")).safe)
         self.assertTrue(scan(content, ("s", "Microsoft", "Windows Server 2022 Standard 21H2", "10.0.20348.1")).exposed)
 
@@ -231,6 +231,11 @@ class Advice(unittest.TestCase):
     def test_no_fixed_version(self):
         report = scan(data(record("CVE-2026-0001", match("acme:anvil:7.1"))), ("h", "Acme", "Anvil", "7.1"))
         self.assertIn("does not name one fixed version", vulture.advice(report.exposed[0]))
+
+    def test_title_does_not_repeat_the_version(self):
+        for name, version, expected in (("WinRAR 6.11 (64-bit)", "6.11.0", "WinRAR 6.11 (64-bit)"),
+                                        ("FortiOS", "7.2.4", "FortiOS 7.2.4"), ("Tool 15", "1.5", "Tool 15 1.5")):
+            self.assertEqual(vulture.title(vulture.Result(name, version, "")), expected)
 
     def test_ransomware_first(self):
         records = [record("CVE-2026-0001", match("acme:anvil:*", versionEndExcluding="9")),

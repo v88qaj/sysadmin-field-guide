@@ -34,6 +34,3 @@ jobs:
         run: |
           Get-Content inventory/*.csv
           python -c "import json; r = json.load(open('report.json')); [print(k, [(x['product'], x['version'], len(x['exposed']), len(x['check']), x['already_fixed']) for x in r[k]]) for k in ('exposed', 'to_check', 'up_to_date')]; print(r['not_recognised'])"
-      - name: TEMPORARY scores for the demo data
-        run: |
-          python -c "import json; a = json.load(open('vulture-data.json'))['cves']; b = json.load(open('samples/demo-data.json'))['cves']; print('SCORES', json.dumps({c: a[c]['epss'] for c in b}))"

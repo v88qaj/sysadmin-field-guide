@@ -4,791 +4,791 @@
 "cves": {
 "CVE-2018-13374": {
 "added": "2022-09-08",
-"epss": null,
+"epss": 0.3809,
 "name": "Fortinet FortiOS and FortiADC Improper Access Control Vulnerability",
 "published": "2019-01-22",
 "ransomware": true
 },
 "CVE-2018-13379": {
 "added": "2021-11-03",
-"epss": null,
+"epss": 1.0,
 "name": "Fortinet FortiOS SSL VPN Path Traversal Vulnerability",
 "published": "2019-06-04",
 "ransomware": true
 },
 "CVE-2018-13382": {
 "added": "2022-01-10",
-"epss": null,
+"epss": 0.8169,
 "name": "Fortinet FortiOS and FortiProxy Improper Authorization",
 "published": "2019-06-04",
 "ransomware": true
 },
 "CVE-2018-13383": {
 "added": "2022-01-10",
-"epss": null,
+"epss": 0.3067,
 "name": "Fortinet FortiOS and FortiProxy Out-of-bounds Write",
 "published": "2019-05-29",
 "ransomware": true
 },
 "CVE-2018-20250": {
 "added": "2022-02-15",
-"epss": null,
+"epss": 0.96,
 "name": "WinRAR Absolute Path Traversal Vulnerability",
 "published": "2019-02-05",
 "ransomware": true
 },
 "CVE-2019-5591": {
 "added": "2021-11-03",
-"epss": null,
+"epss": 0.1857,
 "name": "Fortinet FortiOS Default Configuration Vulnerability",
 "published": "2020-08-14",
 "ransomware": true
 },
 "CVE-2019-6693": {
 "added": "2025-06-25",
-"epss": null,
+"epss": 0.0827,
 "name": "Fortinet FortiOS Use of Hard-Coded Credentials Vulnerability",
 "published": "2019-11-21",
 "ransomware": true
 },
 "CVE-2020-12812": {
 "added": "2021-11-03",
-"epss": null,
+"epss": 0.4538,
 "name": "Fortinet FortiOS SSL VPN Improper Authentication Vulnerability",
 "published": "2020-07-24",
 "ransomware": true
 },
 "CVE-2021-38646": {
 "added": "2022-03-28",
-"epss": null,
+"epss": 0.0819,
 "name": "Microsoft Office Access Connectivity Engine Remote Code Execution Vulnerability",
 "published": "2021-09-15",
 "ransomware": true
 },
 "CVE-2021-42292": {
 "added": "2021-11-17",
-"epss": null,
+"epss": 0.43,
 "name": "Microsoft Excel Security Feature Bypass",
 "published": "2021-11-10",
 "ransomware": false
 },
 "CVE-2021-44168": {
 "added": "2021-12-10",
-"epss": null,
+"epss": 0.0091,
 "name": "Fortinet FortiOS Arbitrary File Download",
 "published": "2022-01-04",
 "ransomware": false
 },
 "CVE-2022-40684": {
 "added": "2022-10-11",
-"epss": null,
+"epss": 0.9998,
 "name": "Fortinet Multiple Products Authentication Bypass Vulnerability",
 "published": "2022-10-18",
 "ransomware": true
 },
 "CVE-2022-41328": {
 "added": "2023-03-14",
-"epss": null,
+"epss": 0.106,
 "name": "Fortinet FortiOS Path Traversal Vulnerability",
 "published": "2023-03-07",
 "ransomware": false
 },
 "CVE-2022-42475": {
 "added": "2022-12-13",
-"epss": null,
+"epss": 0.9754,
 "name": "Fortinet FortiOS Heap-Based Buffer Overflow Vulnerability",
 "published": "2023-01-02",
 "ransomware": true
 },
 "CVE-2023-21715": {
 "added": "2023-02-14",
-"epss": null,
+"epss": 0.1211,
 "name": "Microsoft Office Publisher Security Feature Bypass Vulnerability",
 "published": "2023-02-14",
 "ransomware": false
 },
 "CVE-2023-23397": {
 "added": "2023-03-14",
-"epss": null,
+"epss": 0.9716,
 "name": "Microsoft Office Outlook Privilege Escalation Vulnerability",
 "published": "2023-03-14",
 "ransomware": false
 },
 "CVE-2023-27997": {
 "added": "2023-06-13",
-"epss": null,
+"epss": 0.8675,
 "name": "Fortinet FortiOS and FortiProxy SSL-VPN Heap-Based Buffer Overflow Vulnerability",
 "published": "2023-06-13",
 "ransomware": true
 },
 "CVE-2023-35311": {
 "added": "2023-07-11",
-"epss": null,
+"epss": 0.1565,
 "name": "Microsoft Outlook Security Feature Bypass Vulnerability",
 "published": "2023-07-11",
 "ransomware": false
 },
 "CVE-2023-36761": {
 "added": "2023-09-12",
-"epss": null,
+"epss": 0.1957,
 "name": "Microsoft Word Information Disclosure Vulnerability",
 "published": "2023-09-12",
 "ransomware": false
 },
 "CVE-2023-38831": {
 "added": "2023-08-24",
-"epss": null,
+"epss": 1.0,
 "name": "RARLAB WinRAR Code Execution Vulnerability",
 "published": "2023-08-23",
 "ransomware": true
 },
 "CVE-2024-21413": {
 "added": "2025-02-06",
-"epss": null,
+"epss": 0.9466,
 "name": "Microsoft Outlook Improper Input Validation Vulnerability",
 "published": "2024-02-13",
 "ransomware": false
 },
 "CVE-2024-21762": {
 "added": "2024-02-09",
-"epss": null,
+"epss": 0.8567,
 "name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
 "published": "2024-02-09",
 "ransomware": true
 },
 "CVE-2024-23113": {
 "added": "2024-10-09",
-"epss": null,
+"epss": 0.6172,
 "name": "Fortinet Multiple Products Format String Vulnerability",
 "published": "2024-02-15",
 "ransomware": false
 },
 "CVE-2024-30088": {
 "added": "2024-10-15",
-"epss": null,
+"epss": 0.6861,
 "name": "Microsoft Windows Kernel TOCTOU Race Condition Vulnerability",
 "published": "2024-06-11",
 "ransomware": true
 },
 "CVE-2024-35250": {
 "added": "2024-12-16",
-"epss": null,
+"epss": 0.2522,
 "name": "Microsoft Windows Kernel-Mode Driver Untrusted Pointer Dereference Vulnerability",
 "published": "2024-06-11",
 "ransomware": false
 },
 "CVE-2024-38014": {
 "added": "2024-09-10",
-"epss": null,
+"epss": 0.0631,
 "name": "Microsoft Windows Installer Improper Privilege Management Vulnerability",
 "published": "2024-09-10",
 "ransomware": false
 },
 "CVE-2024-38080": {
 "added": "2024-07-09",
-"epss": null,
+"epss": 0.0706,
 "name": "Microsoft Windows Hyper-V Privilege Escalation Vulnerability",
 "published": "2024-07-09",
 "ransomware": false
 },
 "CVE-2024-38106": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.0639,
 "name": "Microsoft Windows Kernel Privilege Escalation Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38107": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.0163,
 "name": "Microsoft Windows Power Dependency Coordinator Privilege Escalation Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38112": {
 "added": "2024-07-09",
-"epss": null,
+"epss": 0.8435,
 "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
 "published": "2024-07-09",
 "ransomware": false
 },
 "CVE-2024-38178": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.4138,
 "name": "Microsoft Windows Scripting Engine Memory Corruption Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38189": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.0819,
 "name": "Microsoft Project Remote Code Execution Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38193": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.285,
 "name": "Microsoft Windows Ancillary Function Driver for WinSock Privilege Escalation Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38213": {
 "added": "2024-08-13",
-"epss": null,
+"epss": 0.1363,
 "name": "Microsoft Windows SmartScreen Security Feature Bypass Vulnerability",
 "published": "2024-08-13",
 "ransomware": false
 },
 "CVE-2024-38217": {
 "added": "2024-09-10",
-"epss": null,
+"epss": 0.1003,
 "name": "Microsoft Windows Mark of the Web (MOTW) Protection Mechanism Failure Vulnerability",
 "published": "2024-09-10",
 "ransomware": false
 },
 "CVE-2024-40711": {
 "added": "2024-10-17",
-"epss": null,
+"epss": 0.9783,
 "name": "Veeam Backup and Replication Deserialization Vulnerability",
 "published": "2024-09-07",
 "ransomware": true
 },
 "CVE-2024-43451": {
 "added": "2024-11-12",
-"epss": null,
+"epss": 0.8427,
 "name": "Microsoft Windows NTLMv2 Hash Disclosure Spoofing Vulnerability",
 "published": "2024-11-12",
 "ransomware": false
 },
 "CVE-2024-43461": {
 "added": "2024-09-16",
-"epss": null,
+"epss": 0.5421,
 "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
 "published": "2024-09-10",
 "ransomware": false
 },
 "CVE-2024-43572": {
 "added": "2024-10-08",
-"epss": null,
+"epss": 0.6693,
 "name": "Microsoft Windows Management Console Remote Code Execution Vulnerability",
 "published": "2024-10-08",
 "ransomware": false
 },
 "CVE-2024-43573": {
 "added": "2024-10-08",
-"epss": null,
+"epss": 0.4639,
 "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
 "published": "2024-10-08",
 "ransomware": false
 },
 "CVE-2024-49039": {
 "added": "2024-11-12",
-"epss": null,
+"epss": 0.1687,
 "name": "Microsoft Windows Task Scheduler Privilege Escalation Vulnerability",
 "published": "2024-11-12",
 "ransomware": true
 },
 "CVE-2024-49138": {
 "added": "2024-12-10",
-"epss": null,
+"epss": 0.2621,
 "name": "Microsoft Windows Common Log File System (CLFS) Driver Heap-Based Buffer Overflow Vulnerability",
 "published": "2024-12-12",
 "ransomware": false
 },
 "CVE-2024-55591": {
 "added": "2025-01-14",
-"epss": null,
+"epss": 0.9594,
 "name": "Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability",
 "published": "2025-01-14",
 "ransomware": true
 },
 "CVE-2024-7965": {
 "added": "2024-08-28",
-"epss": null,
+"epss": 0.1853,
 "name": "Google Chromium V8 Inappropriate Implementation Vulnerability",
 "published": "2024-08-21",
 "ransomware": false
 },
 "CVE-2024-7971": {
 "added": "2024-08-26",
-"epss": null,
+"epss": 0.2101,
 "name": "Google Chromium V8 Type Confusion Vulnerability",
 "published": "2024-08-21",
 "ransomware": false
 },
 "CVE-2024-9680": {
 "added": "2024-10-15",
-"epss": null,
+"epss": 0.2318,
 "name": "Mozilla Firefox Use-After-Free Vulnerability",
 "published": "2024-10-09",
 "ransomware": true
 },
 "CVE-2025-0411": {
 "added": "2025-02-06",
-"epss": null,
+"epss": 0.4599,
 "name": "7-Zip Mark of the Web Bypass Vulnerability",
 "published": "2025-01-25",
 "ransomware": false
 },
 "CVE-2025-10585": {
 "added": "2025-09-23",
-"epss": null,
+"epss": 0.0931,
 "name": "Google Chromium V8 Type Confusion Vulnerability",
 "published": "2025-09-24",
 "ransomware": false
 },
 "CVE-2025-13223": {
 "added": "2025-11-19",
-"epss": null,
+"epss": 0.0495,
 "name": "Google Chromium V8 Type Confusion Vulnerability",
 "published": "2025-11-17",
 "ransomware": false
 },
 "CVE-2025-14174": {
 "added": "2025-12-12",
-"epss": null,
+"epss": 0.4326,
 "name": "Google Chromium Out of Bounds Memory Access Vulnerability",
 "published": "2025-12-12",
 "ransomware": false
 },
 "CVE-2025-21333": {
 "added": "2025-01-14",
-"epss": null,
+"epss": 0.1007,
 "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Heap-based Buffer Overflow Vulnerability",
 "published": "2025-01-14",
 "ransomware": false
 },
 "CVE-2025-21334": {
 "added": "2025-01-14",
-"epss": null,
+"epss": 0.0157,
 "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Use-After-Free Vulnerability",
 "published": "2025-01-14",
 "ransomware": false
 },
 "CVE-2025-21335": {
 "added": "2025-01-14",
-"epss": null,
+"epss": 0.0141,
 "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Use-After-Free Vulnerability",
 "published": "2025-01-14",
 "ransomware": false
 },
 "CVE-2025-21391": {
 "added": "2025-02-11",
-"epss": null,
+"epss": 0.0232,
 "name": "Microsoft Windows Storage Link Following Vulnerability",
 "published": "2025-02-11",
 "ransomware": false
 },
 "CVE-2025-21418": {
 "added": "2025-02-11",
-"epss": null,
+"epss": 0.0215,
 "name": "Microsoft Windows Ancillary Function Driver for WinSock Heap-Based Buffer Overflow Vulnerability",
 "published": "2025-02-11",
 "ransomware": false
 },
 "CVE-2025-24054": {
 "added": "2025-04-17",
-"epss": null,
+"epss": 0.4826,
 "name": "Microsoft Windows NTLM Hash Disclosure Spoofing Vulnerability",
 "published": "2025-03-11",
 "ransomware": false
 },
 "CVE-2025-24472": {
 "added": "2025-03-18",
-"epss": null,
+"epss": 0.0719,
 "name": "Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability",
 "published": "2025-02-11",
 "ransomware": true
 },
 "CVE-2025-24984": {
 "added": "2025-03-11",
-"epss": null,
+"epss": 0.0195,
 "name": "Microsoft Windows NTFS Information Disclosure Vulnerability",
 "published": "2025-03-11",
 "ransomware": false
 },
 "CVE-2025-24985": {
 "added": "2025-03-11",
-"epss": null,
+"epss": 0.0429,
 "name": "Microsoft Windows Fast FAT File System Driver Integer Overflow Vulnerability",
 "published": "2025-03-11",
 "ransomware": false
 },
 "CVE-2025-24990": {
 "added": "2025-10-14",
-"epss": null,
+"epss": 0.1094,
 "name": "Microsoft Windows Untrusted Pointer Dereference Vulnerability",
 "published": "2025-10-14",
 "ransomware": false
 },
 "CVE-2025-24991": {
 "added": "2025-03-11",
-"epss": null,
+"epss": 0.0212,
 "name": "Microsoft Windows NTFS Out-Of-Bounds Read Vulnerability",
 "published": "2025-03-11",
 "ransomware": false
 },
 "CVE-2025-24993": {
 "added": "2025-03-11",
-"epss": null,
+"epss": 0.0231,
 "name": "Microsoft Windows NTFS Heap-Based Buffer Overflow Vulnerability",
 "published": "2025-03-11",
 "ransomware": false
 },
 "CVE-2025-25249": {
 "added": "2026-09-09",
-"epss": null,
+"epss": 0.0402,
 "name": "Fortinet Multiple Products Heap-based Buffer Overflow Vulnerability",
 "published": "2026-01-13",
 "ransomware": false
 },
 "CVE-2025-26633": {
 "added": "2025-03-11",
-"epss": null,
+"epss": 0.3287,
 "name": "Microsoft Windows Management Console (MMC) Improper Neutralization Vulnerability",
 "published": "2025-03-11",
 "ransomware": true
 },
 "CVE-2025-2783": {
 "added": "2025-03-27",
-"epss": null,
+"epss": 0.1067,
 "name": "Google Chromium Mojo Sandbox Escape Vulnerability",
 "published": "2025-03-26",
 "ransomware": false
 },
 "CVE-2025-29824": {
 "added": "2025-04-08",
-"epss": null,
+"epss": 0.1925,
 "name": "Microsoft Windows Common Log File System (CLFS) Driver Use-After-Free Vulnerability",
 "published": "2025-04-08",
 "ransomware": true
 },
 "CVE-2025-30397": {
 "added": "2025-05-13",
-"epss": null,
+"epss": 0.2747,
 "name": "Microsoft Windows Scripting Engine Type Confusion Vulnerability",
 "published": "2025-05-13",
 "ransomware": false
 },
 "CVE-2025-30400": {
 "added": "2025-05-13",
-"epss": null,
+"epss": 0.0197,
 "name": "Microsoft Windows DWM Core Library Use-After-Free Vulnerability",
 "published": "2025-05-13",
 "ransomware": false
 },
 "CVE-2025-32701": {
 "added": "2025-05-13",
-"epss": null,
+"epss": 0.0144,
 "name": "Microsoft Windows Common Log File System (CLFS) Driver Use-After-Free Vulnerability",
 "published": "2025-05-13",
 "ransomware": false
 },
 "CVE-2025-32706": {
 "added": "2025-05-13",
-"epss": null,
+"epss": 0.0238,
 "name": "Microsoft Windows Common Log File System (CLFS) Driver Heap-Based Buffer Overflow Vulnerability",
 "published": "2025-05-13",
 "ransomware": false
 },
 "CVE-2025-32709": {
 "added": "2025-05-13",
-"epss": null,
+"epss": 0.0185,
 "name": "Microsoft Windows Ancillary Function Driver for WinSock Use-After-Free Vulnerability",
 "published": "2025-05-13",
 "ransomware": false
 },
 "CVE-2025-33053": {
 "added": "2025-06-10",
-"epss": null,
+"epss": 0.8453,
 "name": "Microsoft Windows External Control of File Name or Path Vulnerability",
 "published": "2025-06-10",
 "ransomware": false
 },
 "CVE-2025-33073": {
 "added": "2025-10-20",
-"epss": null,
+"epss": 0.8393,
 "name": "Microsoft Windows SMB Client Improper Access Control Vulnerability",
 "published": "2025-06-10",
 "ransomware": false
 },
 "CVE-2025-47827": {
 "added": "2025-10-14",
-"epss": null,
+"epss": 0.0651,
 "name": "IGEL OS Use of a Key Past its Expiration Date Vulnerability",
 "published": "2025-06-05",
 "ransomware": false
 },
 "CVE-2025-5419": {
 "added": "2025-06-05",
-"epss": null,
+"epss": 0.0755,
 "name": "Google Chromium V8 Out-of-Bounds Read and Write Vulnerability",
 "published": "2025-06-03",
 "ransomware": false
 },
 "CVE-2025-59230": {
 "added": "2025-10-14",
-"epss": null,
+"epss": 0.0308,
 "name": "Microsoft Windows Improper Access Control Vulnerability",
 "published": "2025-10-14",
 "ransomware": false
 },
 "CVE-2025-59287": {
 "added": "2025-10-24",
-"epss": null,
+"epss": 1.0,
 "name": "Microsoft Windows Server Update Service (WSUS) Deserialization of Untrusted Data Vulnerability",
 "published": "2025-10-14",
 "ransomware": false
 },
 "CVE-2025-59718": {
 "added": "2025-12-16",
-"epss": null,
+"epss": 0.7007,
 "name": "Fortinet Multiple Products Improper Verification of Cryptographic Signature Vulnerability",
 "published": "2025-12-09",
 "ransomware": false
 },
 "CVE-2025-61624": {
 "added": "2026-10-16",
-"epss": null,
+"epss": 0.0137,
 "name": "Fortinet Multiple Products Path Traversal Vulnerability",
 "published": "2026-04-14",
 "ransomware": false
 },
 "CVE-2025-6218": {
 "added": "2025-12-09",
-"epss": null,
+"epss": 0.9879,
 "name": "RARLAB WinRAR Path Traversal Vulnerability",
 "published": "2025-06-21",
 "ransomware": false
 },
 "CVE-2025-62215": {
 "added": "2025-11-12",
-"epss": null,
+"epss": 0.0482,
 "name": "Microsoft Windows Race Condition Vulnerability",
 "published": "2025-11-11",
 "ransomware": false
 },
 "CVE-2025-62221": {
 "added": "2025-12-09",
-"epss": null,
+"epss": 0.0338,
 "name": "Microsoft Windows Use After Free Vulnerability",
 "published": "2025-12-09",
 "ransomware": false
 },
 "CVE-2025-6554": {
 "added": "2025-07-02",
-"epss": null,
+"epss": 0.1559,
 "name": "Google Chromium V8 Type Confusion Vulnerability",
 "published": "2025-06-30",
 "ransomware": false
 },
 "CVE-2025-6558": {
 "added": "2025-07-22",
-"epss": null,
+"epss": 0.1728,
 "name": "Google Chromium ANGLE and GPU Improper Input Validation Vulnerability",
 "published": "2025-07-15",
 "ransomware": false
 },
 "CVE-2025-68686": {
 "added": "2026-07-27",
-"epss": null,
+"epss": 0.295,
 "name": "Fortinet FortiOS Exposure of Sensitive Information to an Unauthorized Actor Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2025-8088": {
 "added": "2025-08-12",
-"epss": null,
+"epss": 0.9429,
 "name": "RARLAB WinRAR Path Traversal Vulnerability",
 "published": "2025-08-08",
 "ransomware": true
 },
 "CVE-2026-105519": {
 "added": "2026-12-10",
-"epss": null,
+"epss": 0.9918,
 "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
 "published": "2026-12-10",
 "ransomware": false
 },
 "CVE-2026-11645": {
 "added": "2026-06-09",
-"epss": null,
+"epss": 0.0243,
 "name": "Google Chromium V8 Out-of-Bounds Read and Write Vulnerability",
 "published": "2026-06-09",
 "ransomware": false
 },
 "CVE-2026-124194": {
 "added": "2026-11-10",
-"epss": null,
+"epss": 0.2489,
 "name": "Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
 "published": "2026-11-10",
 "ransomware": false
 },
 "CVE-2026-125350": {
 "added": "2026-11-10",
-"epss": null,
+"epss": 0.0651,
 "name": "Google Chromium Use-After-Free Vulnerability",
 "published": "2026-11-10",
 "ransomware": false
 },
 "CVE-2026-145705": {
 "added": "2026-12-16",
-"epss": null,
+"epss": 0.8079,
 "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
 "published": "2026-12-08",
 "ransomware": false
 },
 "CVE-2026-20805": {
 "added": "2026-01-13",
-"epss": null,
+"epss": 0.0557,
 "name": "Microsoft Windows Information Disclosure Vulnerability",
 "published": "2026-01-13",
 "ransomware": false
 },
 "CVE-2026-21509": {
 "added": "2026-01-26",
-"epss": null,
+"epss": 0.729,
 "name": "Microsoft Office Security Feature Bypass Vulnerability",
 "published": "2026-01-26",
 "ransomware": false
 },
 "CVE-2026-21510": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.6124,
 "name": "Microsoft Windows Shell Protection Mechanism Failure Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-21513": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.1585,
 "name": "Microsoft MSHTML Framework Protection Mechanism Failure Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-21514": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.016,
 "name": "Microsoft Office Word Reliance on Untrusted Inputs in a Security Decision Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-21519": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.0259,
 "name": "Microsoft Windows Type Confusion Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-21525": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.0504,
 "name": "Microsoft Windows NULL Pointer Dereference Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-21533": {
 "added": "2026-02-10",
-"epss": null,
+"epss": 0.0433,
 "name": "Microsoft Windows Improper Privilege Management Vulnerability",
 "published": "2026-02-10",
 "ransomware": false
 },
 "CVE-2026-2441": {
 "added": "2026-02-17",
-"epss": null,
+"epss": 0.5919,
 "name": "Google Chromium CSS Use-After-Free Vulnerability",
 "published": "2026-02-13",
 "ransomware": false
 },
 "CVE-2026-24858": {
 "added": "2026-01-27",
-"epss": null,
+"epss": 0.8659,
 "name": "Fortinet Multiple Products Authentication Bypass Using an Alternate Path or Channel Vulnerability",
 "published": "2026-01-27",
 "ransomware": false
 },
 "CVE-2026-32202": {
 "added": "2026-04-28",
-"epss": null,
+"epss": 0.69,
 "name": "Microsoft Windows Protection Mechanism Failure Vulnerability",
 "published": "2026-04-14",
 "ransomware": false
 },
 "CVE-2026-33824": {
 "added": "2026-08-18",
-"epss": null,
+"epss": 0.7825,
 "name": "Microsoft Internet Key Exchange (IKE) Service Extensions Double Free Vulnerability",
 "published": "2026-04-14",
 "ransomware": false
 },
 "CVE-2026-34621": {
 "added": "2026-04-13",
-"epss": null,
+"epss": 0.0762,
 "name": "Adobe Acrobat and Reader Prototype Pollution Vulnerability",
 "published": "2026-04-11",
 "ransomware": false
 },
 "CVE-2026-3909": {
 "added": "2026-03-13",
-"epss": null,
+"epss": 0.0252,
 "name": "Google Skia Out-of-Bounds Write Vulnerability",
 "published": "2026-03-13",
 "ransomware": false
 },
 "CVE-2026-3910": {
 "added": "2026-03-13",
-"epss": null,
+"epss": 0.0295,
 "name": "Google Chromium V8 Improper Restriction of Operations Within the Bounds of a Memory Buffer Vulnerability",
 "published": "2026-03-13",
 "ransomware": false
 },
 "CVE-2026-5281": {
 "added": "2026-04-01",
-"epss": null,
+"epss": 0.182,
 "name": "Google Dawn Use-After-Free Vulnerability",
 "published": "2026-04-01",
 "ransomware": false
 },
 "CVE-2026-56155": {
 "added": "2026-07-14",
-"epss": null,
+"epss": 0.0247,
 "name": "Microsoft Active Directory Federation Services Insufficient Granularity of Access Control Vulnerability",
 "published": "2026-07-14",
 "ransomware": false
 },
 "CVE-2026-68820": {
 "added": "2026-08-11",
-"epss": null,
+"epss": 0.0635,
 "name": "Microsoft Windows Ancillary Function Driver for WinSock Use-After-Free Vulnerability",
 "published": "2026-08-11",
 "ransomware": false
 },
 "CVE-2026-85046": {
 "added": "2026-09-04",
-"epss": null,
+"epss": 0.6,
 "name": "Google Chromium V8 Type Confusion Vulnerability",
 "published": "2026-09-03",
 "ransomware": false
 },
 "CVE-2026-85880": {
 "added": "2026-09-08",
-"epss": null,
+"epss": 0.0536,
 "name": "Microsoft Windows Heap-Based Buffer Overflow Vulnerability",
 "published": "2026-09-08",
 "ransomware": false
 },
 "CVE-2026-87491": {
 "added": "2026-09-09",
-"epss": null,
+"epss": 0.0385,
 "name": "Google Chromium V8 Out of Bounds Write Vulnerability",
 "published": "2026-09-09",
 "ransomware": false
 },
 "CVE-2026-96951": {
 "added": "2026-10-13",
-"epss": null,
+"epss": 0.1309,
 "name": "Microsoft Windows Command Injection Vulnerability",
 "published": "2026-10-13",
 "ransomware": false
