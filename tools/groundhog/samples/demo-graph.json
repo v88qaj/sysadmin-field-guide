@@ -1,0 +1,327 @@
+{
+ "tool": "Groundhog",
+ "saved": "2027-01-04T08:00:00Z",
+ "answers": {
+  "applications": [
+   {
+    "id": "d76d4330-f144-4bea-b0c1-1fdecb91ce37",
+    "appId": "87b0b125-ec1d-4da0-a6eb-8c9ebd69fe29",
+    "displayName": "Payroll sync",
+    "passwordCredentials": [
+     {
+      "keyId": "5bc8fbbc-bde5-4099-8164-d8399f767c45",
+      "displayName": "prod",
+      "startDateTime": "2025-01-14T08:00:00Z",
+      "endDateTime": "2027-01-14T08:00:00Z",
+      "hint": null
+     }
+    ],
+    "keyCredentials": [],
+    "owners": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "c6a53877-7733-4bdb-9721-0dff076ce2ef",
+      "displayName": "Megan Bowen",
+      "userPrincipalName": "megan@contoso.com"
+     }
+    ]
+   },
+   {
+    "id": "617959ce-3f1f-45a8-9e52-71007814e8a2",
+    "appId": "3fd42359-92ed-4f45-9a1a-fe878b33e968",
+    "displayName": "Ticket integration",
+    "passwordCredentials": [
+     {
+      "keyId": "0d464138-a623-4255-bfc1-ea36f17fd374",
+      "displayName": "2025",
+      "startDateTime": "2025-01-20T08:00:00Z",
+      "endDateTime": "2027-01-20T08:00:00Z",
+      "hint": null
+     },
+     {
+      "keyId": "5f2dd97f-1cfb-40f6-a827-688de6a16a3b",
+      "displayName": "2026",
+      "startDateTime": "2026-11-02T08:00:00Z",
+      "endDateTime": "2028-11-02T08:00:00Z",
+      "hint": null
+     }
+    ],
+    "keyCredentials": [],
+    "owners": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "687c966c-377b-4aa2-bb2e-db20035b7399",
+      "displayName": "Alex Wilber",
+      "userPrincipalName": "alex@contoso.com"
+     }
+    ]
+   },
+   {
+    "id": "9e30691c-2386-42ea-926a-1e48cc11d357",
+    "appId": "21da8978-206f-4c66-b1e0-c07e9e115e4b",
+    "displayName": "Warehouse scanner API",
+    "passwordCredentials": [
+     {
+      "keyId": "de11cc9d-ea95-4c21-ae9c-82b1478c281d",
+      "displayName": "old",
+      "startDateTime": "2025-01-28T08:00:00Z",
+      "endDateTime": "2027-01-28T08:00:00Z",
+      "hint": null
+     },
+     {
+      "keyId": "c30d8b76-28db-425e-a3b2-29f1c4069545",
+      "displayName": "new",
+      "startDateTime": "2026-12-01T08:00:00Z",
+      "endDateTime": "2028-12-01T08:00:00Z",
+      "hint": null
+     }
+    ],
+    "keyCredentials": [],
+    "owners": []
+   },
+   {
+    "id": "f5cae3bf-3729-4619-860a-3cab359eeefb",
+    "appId": "2a9eba0c-df56-4d80-aa75-9159fb7ff337",
+    "displayName": "Backup agent",
+    "passwordCredentials": [],
+    "keyCredentials": [
+     {
+      "keyId": "015c33b2-df14-41aa-b8eb-18b900745130",
+      "displayName": "CN=backup01",
+      "startDateTime": "2025-04-02T08:00:00Z",
+      "endDateTime": "2027-04-02T08:00:00Z",
+      "hint": null,
+      "type": "AsymmetricX509Cert",
+      "usage": "Verify",
+      "customKeyIdentifier": null
+     }
+    ],
+    "owners": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "32ea6928-f623-4bf2-904b-74ba4a0fe75d",
+      "displayName": "Lynne Robbins",
+      "userPrincipalName": "lynne@contoso.com"
+     }
+    ]
+   },
+   {
+    "id": "f7f35634-f0e3-4d97-ae81-d66d346c6e2b",
+    "appId": "f7108e96-f770-4226-b266-aa3bb0cde917",
+    "displayName": "Old intranet",
+    "passwordCredentials": [
+     {
+      "keyId": "a02fdaa1-ad86-4c44-a049-548e8a0a8c96",
+      "displayName": "test",
+      "startDateTime": "2023-01-01T08:00:00Z",
+      "endDateTime": "2024-01-01T08:00:00Z",
+      "hint": null
+     }
+    ],
+    "keyCredentials": [],
+    "owners": []
+   },
+   {
+    "id": "ef901b93-2a7c-4880-aa37-53915c76f18a",
+    "appId": "54f46a69-10ac-4f00-8389-2dfc254cb864",
+    "displayName": "Report exporter",
+    "passwordCredentials": [
+     {
+      "keyId": "0585a01c-4c7d-4df0-a21a-ef57e4cc4132",
+      "displayName": "app",
+      "startDateTime": "2024-12-28T08:00:00Z",
+      "endDateTime": "2026-12-28T08:00:00Z",
+      "hint": null
+     }
+    ],
+    "keyCredentials": [],
+    "owners": [
+     {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "960d5a8f-9a65-4aaf-9141-25844d25deb3",
+      "displayName": "Diego Siciliani",
+      "userPrincipalName": "diego@contoso.com"
+     }
+    ]
+   }
+  ],
+  "servicePrincipals": [
+   {
+    "id": "9faba827-2e50-4d4e-b52f-a53c0bf64ef7",
+    "appId": "1e782196-324f-4e81-b453-324ef486ab73",
+    "displayName": "Travel and expenses",
+    "accountEnabled": true,
+    "servicePrincipalType": "Application",
+    "preferredSingleSignOnMode": "saml",
+    "preferredTokenSigningKeyThumbprint": "3FD1D750864C4D2FDF20317BF545F878523265B4",
+    "passwordCredentials": [],
+    "keyCredentials": [
+     {
+      "keyId": "5b8e8fb2-bff2-4101-b300-1cee05da8467",
+      "customKeyIdentifier": "P9HXUIZMTS/fIDF79UX4eFIyZbQ=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2024-02-10T00:00:00Z",
+      "endDateTime": "2027-02-10T00:00:00Z",
+      "type": "X509CertAndPassword",
+      "usage": "Sign"
+     },
+     {
+      "keyId": "8c8f95ef-04a0-42e8-a77f-d139d84a1d3a",
+      "customKeyIdentifier": "P9HXUIZMTS/fIDF79UX4eFIyZbQ=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2024-02-10T00:00:00Z",
+      "endDateTime": "2027-02-10T00:00:00Z",
+      "type": "AsymmetricX509Cert",
+      "usage": "Verify"
+     },
+     {
+      "keyId": "60597bdc-5dbe-4409-ab38-4309c9a937a6",
+      "customKeyIdentifier": "tDQWLfOclw7+IZVB6B+g+f8TY/A=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2026-12-10T00:00:00Z",
+      "endDateTime": "2029-12-10T00:00:00Z",
+      "type": "X509CertAndPassword",
+      "usage": "Sign"
+     },
+     {
+      "keyId": "73ec28d0-0252-4615-975b-1e249419cf4d",
+      "customKeyIdentifier": "tDQWLfOclw7+IZVB6B+g+f8TY/A=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2026-12-10T00:00:00Z",
+      "endDateTime": "2029-12-10T00:00:00Z",
+      "type": "AsymmetricX509Cert",
+      "usage": "Verify"
+     }
+    ]
+   },
+   {
+    "id": "bf9703c0-96fa-4b7b-9ba9-5a54767d5274",
+    "appId": "dc14ed57-5e07-40b3-8c17-0c31c7eec61b",
+    "displayName": "Learning portal",
+    "accountEnabled": true,
+    "servicePrincipalType": "Application",
+    "preferredSingleSignOnMode": "saml",
+    "preferredTokenSigningKeyThumbprint": "13F177C13F8BFF3E16E4FDEDC44DCAD1C6C829F1",
+    "passwordCredentials": [],
+    "keyCredentials": [
+     {
+      "keyId": "5ad3ba32-8332-405a-9829-681876531737",
+      "customKeyIdentifier": "E/F3wT+L/z4W5P3txE3K0cbIKfE=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2024-08-22T00:00:00Z",
+      "endDateTime": "2027-08-22T00:00:00Z",
+      "type": "X509CertAndPassword",
+      "usage": "Sign"
+     },
+     {
+      "keyId": "c68deb5d-403a-460a-8652-dbd0e488b6c8",
+      "customKeyIdentifier": "E/F3wT+L/z4W5P3txE3K0cbIKfE=",
+      "displayName": "CN=Microsoft Azure Federated SSO Certificate",
+      "startDateTime": "2024-08-22T00:00:00Z",
+      "endDateTime": "2027-08-22T00:00:00Z",
+      "type": "AsymmetricX509Cert",
+      "usage": "Verify"
+     }
+    ]
+   },
+   {
+    "id": "b52a43ab-ad8d-494a-9892-139600ddb74d",
+    "appId": "5af84e6b-4f59-4727-90e6-d8e6568068b9",
+    "displayName": "vm-web01",
+    "accountEnabled": true,
+    "servicePrincipalType": "ManagedIdentity",
+    "preferredSingleSignOnMode": null,
+    "preferredTokenSigningKeyThumbprint": null,
+    "passwordCredentials": [],
+    "keyCredentials": [
+     {
+      "keyId": "b2489191-7b12-4dc5-8e5a-3a26d18a669a",
+      "customKeyIdentifier": null,
+      "startDateTime": "2026-11-20T00:00:00Z",
+      "endDateTime": "2027-02-18T00:00:00Z",
+      "type": "AsymmetricX509Cert",
+      "usage": "Verify"
+     }
+    ]
+   }
+  ],
+  "domains": [
+   {
+    "id": "contoso.com",
+    "authenticationType": "Managed",
+    "isVerified": true
+   }
+  ],
+  "subscriptions": [
+   {
+    "id": "ec983704-4692-4a03-9707-967025f02628",
+    "skuPartNumber": "SPE_E3",
+    "status": "Enabled",
+    "isTrial": false,
+    "totalLicenses": 400,
+    "nextLifecycleDateTime": "2027-05-31T00:00:00Z"
+   },
+   {
+    "id": "4ffcbf42-1792-4e6c-8b8e-8f4eb3de08f9",
+    "skuPartNumber": "POWER_BI_PRO",
+    "status": "Enabled",
+    "isTrial": true,
+    "totalLicenses": 25,
+    "nextLifecycleDateTime": "2027-01-12T00:00:00Z"
+   }
+  ],
+  "eligibleRoles": [
+   {
+    "id": "r1",
+    "principalId": "2d6f2efc-4e61-4a36-9119-cdccaf9b74f8",
+    "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "directoryScopeId": "/",
+    "endDateTime": "2027-03-15T00:00:00Z",
+    "principal": {
+     "displayName": "Nestor Wilke"
+    },
+    "roleDefinition": {
+     "displayName": "User Administrator"
+    }
+   }
+  ],
+  "activeRoles": [],
+  "applePush": [
+   {
+    "id": "1",
+    "appleIdentifier": "it@contoso.com",
+    "expirationDateTime": "2027-02-01T10:00:00Z"
+   }
+  ],
+  "credentialUse": [
+   {
+    "id": "f21ff5eb-6ed7-4f5d-8960-afe94bbdbb01",
+    "keyId": "5bc8fbbc-bde5-4099-8164-d8399f767c45",
+    "appId": "87b0b125-ec1d-4da0-a6eb-8c9ebd69fe29",
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T06:00:00Z"
+    }
+   },
+   {
+    "id": "573ac59a-355f-4af4-9757-905efa749692",
+    "keyId": "5f2dd97f-1cfb-40f6-a827-688de6a16a3b",
+    "appId": "3fd42359-92ed-4f45-9a1a-fe878b33e968",
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T06:00:00Z"
+    }
+   },
+   {
+    "id": "eb07c30d-5cd5-461c-9c5f-319e834c1b69",
+    "keyId": "de11cc9d-ea95-4c21-ae9c-82b1478c281d",
+    "appId": "21da8978-206f-4c66-b1e0-c07e9e115e4b",
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-02T06:00:00Z"
+    }
+   }
+  ],
+  "federation": []
+ },
+ "failed": {
+  "appleApps": "not available in this tenant (licence or service missing)"
+ }
+}

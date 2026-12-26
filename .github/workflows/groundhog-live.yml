@@ -1,0 +1,36 @@
+# Real domain registries, web and mail servers. Kept apart from the tests because it depends on them.
+name: Groundhog live check
+
+on:
+  pull_request:
+    paths: ["tools/groundhog/**", ".github/workflows/groundhog-live.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, shell: powershell }
+          - { os: windows-latest, shell: pwsh }
+          - { os: ubuntu-24.04, shell: pwsh }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: tools/groundhog
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: |
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester tests/Groundhog.Live.ps1 -Output Detailed -CI
+      - name: Read the calendar with another program
+        if: matrix.os == 'ubuntu-24.04'
+        run: |
+          pip install --quiet --break-system-packages icalendar==6.3.1
+          python3 -c "import icalendar; c = icalendar.Calendar.from_ical(open('live.ics', 'rb').read()); e = c.walk('VEVENT'); print(len(e), 'events'); assert len(e) >= 6 and not any(x.errors for x in e)"
