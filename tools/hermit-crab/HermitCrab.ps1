@@ -255,7 +255,7 @@ $CrabAutomation = 'Power Automate|Microsoft Flow|Logic Apps|PowerApps|Power Apps
 function Get-CrabFinding($F) {
     $u = $F.user
     $has = { param($Name) @(Get-CrabProperty $F $Name | Where-Object { $_ }) }
-    $roles = & $has 'roles'
+    $roles = @(& $has 'roles')
     $active = { param($Object) @($Object.others | Where-Object { $_ -and $_.enabled -and $_.type -ne 'servicePrincipal' }) }
 
     # --- Accounts that must not be touched
@@ -288,12 +288,12 @@ function Get-CrabFinding($F) {
         $detail = if (@($r.others)) { 'The other holders are disabled accounts or applications.' } else { 'Nobody else holds the role permanently.' }
         New-CrabFinding 'stop' 'This is the last active Global Administrator' $detail 'Give the role to another account, and sign in with it once, before you disable this one.' @()
     }
-    if ($sole) { New-CrabFinding 'orphan' "Nobody else holds $(Format-CrabCount $sole.Count 'admin role' 'admin roles')" 'People who are only eligible for a role are not counted.' 'Decide who needs them, or let them go.' $sole }
+    if ($sole) { New-CrabFinding 'orphan' "Nobody else holds $(Format-CrabCount $sole.Count 'admin role' 'admin roles')" 'People who are only eligible for a role are not counted.' 'Decide who takes over.' $sole }
 
     # --- Things that stop
     if ($u.accountEnabled -ne $false) {
-        $silent = & $has 'silentSignIns'
-        $loud = & $has 'signIns'
+        $silent = @(& $has 'silentSignIns')
+        $loud = @(& $has 'signIns')
         $all = @($silent) + @($loud)
         $password = @($all | Where-Object { 'ropc' -in @($_.protocols) } | ForEach-Object { $_.app } | Select-Object -Unique)
         if ($password) { New-CrabFinding 'break' 'Programs sign in with the password of this user' 'They send the user name and password directly, as scripts and old applications do.' 'Find these programs and give them an identity of their own: a managed identity or an app registration.' $password }
@@ -313,7 +313,7 @@ function Get-CrabFinding($F) {
     }
 
     # --- Things left without anyone in charge
-    $owned = & $has 'owned'
+    $owned = @(& $has 'owned')
     foreach ($kind in 'team', 'Microsoft 365 group', 'security group', 'app registration', 'enterprise application') {
         $alone = @($owned | Where-Object { $_.kind -eq $kind -and (Test-CrabKnown $_) -and -not (& $active $_) })
         if (-not $alone) { continue }
@@ -322,10 +322,10 @@ function Get-CrabFinding($F) {
             elseif ($kind -eq 'security group') { 'Nobody is responsible for who is in it.' } else { 'Nobody receives the questions about it, or renews its secrets.' }
         New-CrabFinding 'orphan' "$(Format-CrabCount $alone.Count $kind $many) would have no active owner" $detail 'Add another owner first.' ($alone | ForEach-Object { $_.name })
     }
-    $reports = & $has 'reports'
+    $reports = @(& $has 'reports')
     if ($reports) { New-CrabFinding 'orphan' "$(Format-CrabCount $reports.Count 'person reports' 'people report') to this user" 'Requests, reviews and workflows that go to the manager would wait for someone who cannot sign in.' 'Set the new manager.' ($reports | ForEach-Object { $_.name }) }
     foreach ($part in @(@('roleApprovals', 'the activation of admin roles'), @('packages', 'requests for access packages'), @('reviews', 'access reviews'))) {
-        $list = & $has $part[0]
+        $list = @(& $has $part[0])
         $verb = if ($part[0] -eq 'reviews') { 'carries out' } else { 'approves' }
         $alone = @($list | Where-Object { $_.alone })
         if ($alone) { New-CrabFinding 'orphan' "Only this user $verb $($part[1])" 'They would wait, or expire, without an answer.' 'Name another person.' ($alone | ForEach-Object { $_.name }) }
@@ -345,7 +345,7 @@ function Get-CrabFinding($F) {
     if ($offline) { New-CrabFinding 'know' 'Applications may act for this user when they are away' 'The user allowed them to stay connected. They lose access when the account is disabled.' 'Check whether one of them does something that others need.' $offline }
     $held = @($roles | Where-Object { -not (Test-CrabKnown $_) -or (& $active $_) } | ForEach-Object { "$($_.role)$(if ($_.viaGroup) { ', through a group' })$(if ($_.scope -and $_.scope -ne '/') { ', limited scope' })" }) + @(& $has 'eligible' | ForEach-Object { "$($_.role), eligible" }) | Select-Object -Unique
     if ($held) { New-CrabFinding 'know' 'This user has admin roles' '' 'Remove them when you disable the account: a disabled administrator that comes back is a risk.' $held }
-    $devices = & $has 'devices'
+    $devices = @(& $has 'devices')
     if ($devices) { New-CrabFinding 'know' "$(Format-CrabCount $devices.Count 'device is' 'devices are') registered to this user" '' 'Collect or reassign them.' ($devices | ForEach-Object { $_.name }) }
 }
 
