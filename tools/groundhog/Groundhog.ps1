@@ -80,7 +80,7 @@ param(
     [switch]$PassThru
 )
 
-$HogVersion = '0.1.0'
+$HogVersion = '0.1.1'
 
 # --------------------------------------------------------------------------
 # 1. Items: one thing that expires
@@ -403,7 +403,12 @@ function Add-HogTenant($Result, $Data, [datetime]$Now) {
     $a = $Data.answers
     $labels = @{}
     foreach ($area in $HogAreas) { $labels[$area.name] = $area.label }
-    foreach ($p in $Data.failed.PSObject.Properties) { Add-HogMissing $Result "Microsoft 365: $(if ($labels.ContainsKey($p.Name)) { $labels[$p.Name] } else { $p.Name })" $p.Value }
+    # Where the other Apple requests get an answer, Intune is there: no push certificate means that none was ever created
+    $intune = $a.PSObject.Properties['appleEnrollment'] -or $a.PSObject.Properties['appleApps']
+    foreach ($p in $Data.failed.PSObject.Properties) {
+        if ($p.Name -eq 'applePush' -and $intune -and $p.Value -like 'not available*') { continue }
+        Add-HogMissing $Result "Microsoft 365: $(if ($labels.ContainsKey($p.Name)) { $labels[$p.Name] } else { $p.Name })" $p.Value
+    }
 
     $used = $null
     if ($a.PSObject.Properties['credentialUse']) {
@@ -474,8 +479,11 @@ function Add-HogTenant($Result, $Data, [datetime]$Now) {
 
 # Secrets and certificates of one application. A credential matters only if nothing newer took its place.
 function Add-HogCredential($Result, $App, [string]$Prefix, [string]$Owner, [string]$Link, $Used, [datetime]$Now) {
+    # A certificate that Entra ID created comes with the password of its private key: the two are one thing
+    $paired = @(foreach ($c in Get-HogProperty $App 'keyCredentials') { "$(Get-HogProperty $c 'customKeyIdentifier')" }) -ne ''
     $all = @(foreach ($type in 'passwordCredentials', 'keyCredentials') {
         foreach ($c in Get-HogProperty $App $type) {
+            if ($type -eq 'passwordCredentials' -and "$(Get-HogProperty $c 'customKeyIdentifier')" -in $paired) { continue }
             $end = ConvertTo-HogDate (Get-HogProperty $c 'endDateTime')
             if ($end) { @{ type = if ($type -eq 'passwordCredentials') { 'secret' } else { 'certificate' }; end = $end; start = ConvertTo-HogDate (Get-HogProperty $c 'startDateTime'); id = "$(Get-HogProperty $c 'keyId')"; label = "$(Get-HogProperty $c 'displayName')" } }
         }
@@ -483,6 +491,12 @@ function Add-HogCredential($Result, $App, [string]$Prefix, [string]$Owner, [stri
     foreach ($c in $all) {
         $newer = @($all | Where-Object { $_.end -gt $c.end.AddDays(7) -and (-not $_.start -or $_.start -le $Now) } | Sort-Object { $_.end } -Descending)
         $item = New-HogItem "$Prefix $($c.type)" $c.id $App.displayName $c.end 30 $Owner $(if ($c.label) { "`"$($c.label)`"" } else { 'No description' }) "Create a new $($c.type), update the program that uses it, then delete the old one." $Link
+        if ($c.type -eq 'certificate' -and $c.start -and ($c.end - $c.start).TotalDays -le 100) {
+            # So short a life means that a program renews it, as Microsoft Entra Connect does at 70% of the life
+            $item.notice = [Math]::Max(1, [int][Math]::Floor(($c.end - $c.start).TotalDays * 0.2))
+            $item.action = 'Automatic renewal is late: check the program that owns it, for example Microsoft Entra Connect.'
+        }
+        if ($App.displayName -eq 'P2P Server') { $item.action = 'Microsoft creates it for Remote Desktop between joined devices, and normally renews it.'; $item.notice = 7 }
         if ($newer) { $item.replaced = "another $($newer[0].type) is valid until $($newer[0].end.ToString('yyyy-MM-dd'))" }
         if ($null -ne $Used) {
             $item.lastUse = if ($Used.ContainsKey($c.id)) { $Used[$c.id].ToString('yyyy-MM-dd') } else { 'none recorded' }
