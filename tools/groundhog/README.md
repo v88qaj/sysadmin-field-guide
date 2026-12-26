@@ -89,3 +89,5 @@ Invoke-Pester tests
 ```
 
 They need Pester 5 and run in Windows PowerShell 5.1 and PowerShell 7 at every change, with local servers and simulated answers from Microsoft Graph. A random check verifies that no application reaches the end of its last credential without a warning. A separate live check reads real domain registries, web servers and mail servers.
+
+The Microsoft 365 part was run on a Microsoft 365 E5 trial tenant on 2026-12-26. That tenant had no SAML application, no Apple tokens and no time-limited roles, so those are covered by the simulated answers only.

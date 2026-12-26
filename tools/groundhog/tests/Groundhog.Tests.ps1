@@ -68,6 +68,17 @@ Describe 'App credentials' {
         $r = Get-Report @{ servicePrincipals = @((& $sp 'ManagedIdentity' $true), (& $sp 'Application' $false), (& $sp 'Application' $true)) }
         $r.act.Count | Should -Be 1
     }
+    It 'shows a certificate and the password of its key as one thing' {
+        $id = 'AB' * 20
+        $r = Get-Report @{ applications = @(New-App (New-Credential '2027-01-20' -Custom $id) (New-Credential '2027-01-20' -Custom $id)) }
+        @($r.act | ForEach-Object { $_.kind }) -join ',' | Should -Be 'App certificate'
+        (Get-Report @{ applications = @(New-App (New-Credential '2027-01-20') (New-Credential '2027-01-20')) }).act.Count | Should -Be 2
+    }
+    It 'trusts the program that renews a 90-day certificate, until it is late' {
+        (Get-Report @{ applications = @(New-App @() (New-Credential '2027-01-29' -Start '2026-10-31')) }).act.Count | Should -Be 0
+        (Get-Report @{ applications = @(New-App @() (New-Credential '2027-01-15' -Start '2026-10-17')) }).act[0].action | Should -BeLike 'Automatic renewal is late*'
+        (Get-Report @{ applications = @(New-App (New-Credential '2027-01-29' -Start '2026-10-31')) }).act.Count | Should -Be 1     # secrets are renewed by hand
+    }
     It 'always warns before the last credential of an application ends' {
         # Checked against a simple definition: the application stops when its last valid credential ends
         $random = [Random]::new(11)
@@ -155,6 +166,17 @@ Describe 'Reading Microsoft Graph' {
         ($r.missing | Where-Object { $_.what -like '*Apple app*' }).why | Should -BeLike 'not available*'
         @($Asked | Where-Object { $_ -like '*b.example*' }).Count | Should -Be 0
         @($Asked | Where-Object { $_ -like '*SignInActivities' }).Count | Should -Be 0
+    }
+    It 'tells a push certificate that was never created from one it could not read' {
+        $check = {
+            param($Answers, $Why)
+            $result = New-HogResult
+            Add-HogTenant $result ([pscustomobject]@{ answers = [pscustomobject]$Answers; failed = [pscustomobject]@{ applePush = $Why } }) $Now
+            $result.missing.Count
+        }
+        & $check @{ appleApps = @() } 'not available in this tenant' | Should -Be 0
+        & $check @{} 'not available in this tenant' | Should -Be 1
+        & $check @{ appleApps = @() } 'access denied' | Should -Be 1
     }
     It 'asks for the last use only on request' {
         $null = Read-HogTenant $true
