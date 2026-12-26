@@ -56,7 +56,7 @@ param(
     [switch]$PassThru
 )
 
-$CrabVersion = '0.1.0'
+$CrabVersion = '0.1.1'
 $CrabGlobalAdmin = '62e90394-69f5-4237-9190-012177145e10'
 $CrabSyncRole = 'd29b2b05-8046-44ba-8758-1e26182fcf32'                             # Directory Synchronization Accounts
 $CrabScopes = 'User.Read.All', 'GroupMember.Read.All', 'Application.Read.All', 'RoleManagement.Read.Directory', 'RoleEligibilitySchedule.Read.Directory', 'RoleManagementPolicy.Read.Directory',
@@ -163,7 +163,9 @@ function Read-CrabUser([string]$Name, [int]$Days, [datetime]$Now) {
             # Its owners may be unreadable: then say so, rather than call it an orphan
             $others = $null
             try { $others = @(Get-CrabOther "v1.0/$set/$($o.id)/owners" $id) } catch { $failed["Owners of $($o.displayName)"] = Get-CrabGraphError $_ }
-            [pscustomobject]@{ id = $o.id; set = $set; kind = $kind; name = $o.displayName; others = $others }
+            # Viva Engage creates groups of its own, and gives them to the first administrator
+            $system = $type -eq 'group' -and ("$($o.displayName)" -match 'Viva Engage.*DO NOT DELETE' -or ($o.displayName -eq 'All Company' -and 'Unified' -in @(Get-CrabProperty $o 'groupTypes')))
+            [pscustomobject]@{ id = $o.id; set = $set; kind = $kind; name = $o.displayName; others = $others; system = $system }
         }
     }
     & $read 'roles' 'Admin roles' {
@@ -270,6 +272,9 @@ function Get-CrabFinding($F) {
         New-CrabFinding 'stop' 'This looks like an emergency access account' "It is a Global Administrator, and every active Conditional Access policy leaves it out ($($excluded.Count))." 'Ask who looks after emergency access before you touch it.' @()
     }
 
+    elseif ($global -and "$($u.displayName) $("$($u.userPrincipalName)".Split('@')[0])" -match 'break.?glass|emergency|(^|[\s._-])ea[._-]') {
+        New-CrabFinding 'stop' 'This could be an emergency access account' 'It is a Global Administrator, and its name suggests it.' 'Ask who looks after emergency access before you touch it.' @()
+    }
     elseif ($global -and $u.accountEnabled -ne $false -and $F.PSObject.Properties['signIns'] -and $F.PSObject.Properties['silentSignIns'] -and -not (& $has 'signIns') -and -not (& $has 'silentSignIns')) {
         # Without policies that leave it out, silence is the only sign of an account kept for emergencies
         New-CrabFinding 'stop' 'This could be an emergency access account' "It is a Global Administrator, and nobody signed in with it during the last $($F.days) days." 'Ask who looks after emergency access before you touch it.' @()
@@ -306,14 +311,16 @@ function Get-CrabFinding($F) {
         $tireless = @($all | Where-Object { $_.hours -ge 18 -and $_.weekend -and $_.days -ge [Math]::Min(7, $F.days) -and $_.app -notin $password -and $_.app -notin $auto } | ForEach-Object { "$($_.app) ($($_.count) sign-ins on $($_.days) days)" })
         $unattended = @($silent | Where-Object { $_.app -match $CrabTools -and $_.days -ge 5 } | ForEach-Object { $_.app })
         if ($unattended) { New-CrabFinding 'break' 'Command line tools use this account day after day' 'This is how scheduled scripts look.' 'Look for scheduled tasks and pipelines that run with this account.' $unattended }
-        elseif ($tools) { New-CrabFinding 'know' 'This person uses command line tools' 'Scripts may exist that only this person knows.' 'Ask which scripts run on a schedule, and where.' $tools }
+        elseif ($tools) { New-CrabFinding 'know' 'This person uses command line tools' "Scripts may exist that only this person knows.$(if ($tools -match 'Graph Command Line Tools') { ' Running Hermit Crab with this account leaves the same trace.' })" 'Ask which scripts run on a schedule, and where.' $tools }
         if ($tireless) { New-CrabFinding 'know' 'Some applications are active around the clock' 'Phones and mail programs do this too, so it proves nothing on its own.' 'If this is not a personal account, treat it as a service account.' $tireless }
         $never = "$(Get-CrabProperty $u 'passwordPolicies')" -match 'DisablePasswordExpiration'
         if ($never -and $all -and -not $loud) { New-CrabFinding 'break' 'This looks like a service account' "Its password never expires, and only programs signed in during the last $($F.days) days." 'Find what uses it before you disable it.' @() }
     }
 
     # --- Things left without anyone in charge
-    $owned = @(& $has 'owned')
+    $system = @(& $has 'owned' | Where-Object { Get-CrabProperty $_ 'system' })
+    $owned = @(& $has 'owned' | Where-Object { -not (Get-CrabProperty $_ 'system') })
+    if ($system) { New-CrabFinding 'know' "Viva Engage created $(Format-CrabCount $system.Count 'group that belongs' 'groups that belong') to this user" 'Microsoft 365 made them, so a missing owner does no harm.' 'Do not delete them.' ($system | ForEach-Object { $_.name }) }
     foreach ($kind in 'team', 'Microsoft 365 group', 'security group', 'app registration', 'enterprise application') {
         $alone = @($owned | Where-Object { $_.kind -eq $kind -and (Test-CrabKnown $_) -and -not (& $active $_) })
         if (-not $alone) { continue }

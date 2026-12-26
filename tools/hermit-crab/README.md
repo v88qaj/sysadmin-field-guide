@@ -57,7 +57,7 @@ What you do not grant is listed under "Could not be read"; the rest still works.
 - It does not see Power Automate flows, mailbox settings, Azure resources, or services and tasks on servers. Every report reminds you where to look.
 - Something that runs once a quarter does not appear in two weeks of sign-ins.
 - An application active around the clock can be a phone. Hermit Crab mentions it without drawing conclusions.
-- The emergency account check relies on Conditional Access exclusions, or on a Global Administrator without sign-ins.
+- The emergency account check looks at Conditional Access exclusions, at the name, and at Global Administrators without sign-ins. An account that shows none of these signs goes unnoticed.
 
 The report describes a person and your tenant: share it with care, and follow your rules on employee data.
 
@@ -68,3 +68,5 @@ Invoke-Pester tests
 ```
 
 They need Pester 5 and run in Windows PowerShell 5.1 and PowerShell 7 at every change, against a simulated Microsoft Graph. A random check compares the objects reported without an owner with an independent count on 300 generated tenants.
+
+It was also run on a Microsoft 365 E5 trial tenant on 2026-12-26, with every request answered. That tenant had no Conditional Access policies, access reviews or access packages, so what they lead to is covered by the simulated answers only.
