@@ -488,10 +488,10 @@ try {
         if (-not (Test-Path -LiteralPath $FactFile -PathType Leaf)) { throw "File not found: $FactFile" }
     }
     $files = @{}
-    foreach ($name in 'Html', 'Json', 'SaveFacts') {
-        $path = Get-Variable $name -ValueOnly
-        if (-not $path) { continue }
-        $path = & $resolve $path
+    $wanted = [ordered]@{ Html = $Html; Json = $Json; SaveFacts = $SaveFacts }
+    foreach ($name in $wanted.Keys) {
+        if (-not $wanted[$name]) { continue }
+        $path = & $resolve $wanted[$name]
         if ($path -eq $FactFile -or $path -in $files.Values) { throw "Two files have the same path: $path" }
         $folder = Split-Path -Parent $path
         if ($folder -and -not (Test-Path -LiteralPath $folder)) { $null = New-Item -ItemType Directory -Path $folder -Force }
