@@ -175,6 +175,7 @@ Describe 'Certificates on servers' {
 
     It 'reads the date, and knows a certificate that renews itself: <Life> days, <Left> left -> <Status>' -TestCases @(
         @{ Life = 365; Left = 25; Status = 'act' }, @{ Life = 365; Left = 60; Status = 'later' }
+        @{ Life = 365; Left = -900; Status = 'expired' }
         @{ Life = 90; Left = 25; Status = 'later' }, @{ Life = 90; Left = 10; Status = 'act' }, @{ Life = 365; Left = -5; Status = 'expired' }
     ) {
         $server = [FakeServer]::new('tls', '', (New-TestCertificate '127.0.0.1' -FromDays ($Left - $Life) -ToDays $Left))
@@ -210,13 +211,41 @@ Describe 'Domains' {
             }
         }
     }
+    BeforeAll {
+        function Invoke-HogWhois([string]$Server, [string]$Question) {
+            switch ("$Server $Question") {
+                'whois.iana.org it' { "domain: IT`
+whois:        whois.nic.it`
+" }
+                'whois.iana.org eu' { "domain: EU`
+whois:        whois.eu`
+" }
+                'whois.iana.org zz' { throw 'no answer' }
+                'whois.nic.it contoso.it' { "Domain:             contoso.it`
+Created:            2010-01-01 10:00:00`
+Expire Date:        2027-01-25`
+" }
+                default { "Status: AVAILABLE`
+" }
+            }
+        }
+    }
     It 'finds the registered name above a subdomain and explains the rest' {
         $result = New-HogResult
-        Add-HogDomain $result @(@{ name = 'mail.contoso.co.uk'; owner = '' }, @{ name = 'nodate.com'; owner = '' }, @{ name = 'contoso.it'; owner = '' }, @{ name = 'gone.com'; owner = '' })
-        $result.items.Count | Should -Be 1
-        $result.items[0].name | Should -Be 'contoso.co.uk'
-        $result.missing.Count | Should -Be 3
-        ($result.missing | Where-Object { $_.what -eq 'contoso.it' }).why | Should -BeLike '*add the date to your list'
+        Add-HogDomain $result @(@{ name = 'mail.contoso.co.uk'; owner = '' }, @{ name = 'nodate.com'; owner = '' }, @{ name = 'www.contoso.it'; owner = '' }, @{ name = 'gone.com'; owner = '' }, @{ name = 'contoso.eu'; owner = '' }, @{ name = 'contoso.zz'; owner = '' })
+        @($result.items | ForEach-Object { "$($_.name) $($_.date.ToString('yyyy-MM-dd'))" }) -join ', ' | Should -Be 'contoso.co.uk 2027-01-20, contoso.it 2027-01-25'
+        $result.missing.Count | Should -Be 4
+        ($result.missing | Where-Object { $_.what -eq 'contoso.eu' }).why | Should -BeLike '*add the date to your list'
+        ($result.missing | Where-Object { $_.what -eq 'contoso.zz' }).why | Should -BeLike 'the registry did not answer*'
+    }
+    It 'reads a whois date only when it is clear: <Text>' -TestCases @(
+        @{ Text = 'Expire Date: 2027-04-21'; Date = '2027-04-21' }, @{ Text = '   Registry Expiry Date: 2027-04-21T04:00:00Z'; Date = '2027-04-21' }
+        @{ Text = 'expires: 21-Apr-2027'; Date = '2027-04-21' }, @{ Text = 'Expiry: 04/05/2027'; Date = '' }, @{ Text = 'Created: 2020-01-01'; Date = '' }
+    ) {
+        $found = Get-HogWhoisDate "Domain: x`
+$Text`
+"
+        $(if ($found) { $found.ToString('yyyy-MM-dd') } else { '' }) | Should -Be $Date
     }
 }
 

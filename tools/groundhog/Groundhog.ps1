@@ -215,7 +215,7 @@ function Add-HogSite($Result, $Sites, [int]$TimeoutMs = 8000) {
 }
 
 # --------------------------------------------------------------------------
-# 3. Domain registrations, through RDAP, the public service that replaced whois
+# 3. Domain registrations, through RDAP, and through whois for the registries that do not have it
 # --------------------------------------------------------------------------
 
 function Invoke-HogWeb([string]$Url) {
@@ -225,28 +225,68 @@ function Invoke-HogWeb([string]$Url) {
     ConvertFrom-Json $text
 }
 
+# One whois question: a line of text over TCP port 43
+function Invoke-HogWhois([string]$Server, [string]$Question) {
+    $client = [Net.Sockets.TcpClient]::new()
+    try {
+        if (-not $client.ConnectAsync($Server, 43).Wait(8000)) { throw 'no answer' }
+        $stream = $client.GetStream()
+        $stream.ReadTimeout = 8000
+        $bytes = [Text.Encoding]::ASCII.GetBytes("$Question`r`n")
+        $stream.Write($bytes, 0, $bytes.Length)
+        [IO.StreamReader]::new($stream, [Text.Encoding]::UTF8).ReadToEnd()
+    } finally { $client.Dispose() }
+}
+
+# Whois answers are free text. Only dates that can be read in one way are accepted.
+function Get-HogWhoisDate([string]$Text) {
+    $match = [regex]::Match($Text, '(?im)^\s*[^:\r\n]*(?:expir|renewal date|paid-till)[^:\r\n]*:\s*(\d{4}-\d\d-\d\d|\d{1,2}-[a-z]{3}-\d{4})')
+    $date = [datetime]::MinValue
+    if ($match.Success -and [datetime]::TryParseExact($match.Groups[1].Value, [string[]]('yyyy-MM-dd', 'd-MMM-yyyy'), [cultureinfo]::InvariantCulture, 'AssumeUniversal, AdjustToUniversal', [ref]$date)) { $date }
+}
+
 function Add-HogDomain($Result, $Domains) {
-    try { $registries = (Invoke-HogWeb 'https://data.iana.org/rdap/dns.json').services }
-    catch { foreach ($d in $Domains) { Add-HogMissing $Result $d.name 'the list of domain registries (data.iana.org) cannot be reached' }; return }
+    $registries = $null
+    try { $registries = (Invoke-HogWeb 'https://data.iana.org/rdap/dns.json').services } catch { Write-Verbose "RDAP list: $_" }
+    $whois = @{}
     foreach ($d in $Domains) {
         $name = $d.name.Trim().TrimEnd('.').ToLowerInvariant()
         $top = $name.Split('.')[-1]
+        $noDate = "the .$top registry does not publish expiry dates: add the date to your list"
+        $why = ''
+        $date = $null
+        $registered = $name
         $server = ''
         foreach ($entry in $registries) { if ($top -in $entry[0]) { $server = @($entry[1] | Where-Object { $_ -like 'https://*' })[0]; break } }
-        if (-not $server) { Add-HogMissing $Result $name "the .$top registry does not publish expiry dates: add the date to your list"; continue }
-        $found = $null
-        $why = 'the registry does not know this domain'
-        # mail.contoso.co.uk is registered as contoso.co.uk: remove a label at a time
-        for ($try = $name; $try.Contains('.') -and -not $found; $try = $try.Substring($try.IndexOf('.') + 1)) {
-            try { $found = Invoke-HogWeb "$($server.TrimEnd('/'))/domain/$try"; $registered = $try } catch {
-                $response = Get-HogProperty $_.Exception 'Response'
-                if (-not $response -or [int]$response.StatusCode -ne 404) { $why = 'the registry did not answer'; break }
+        if ($server) {
+            $why = 'the registry does not know this domain'
+            # mail.contoso.co.uk is registered as contoso.co.uk: remove a label at a time
+            for ($try = $name; $try.Contains('.'); $try = $try.Substring($try.IndexOf('.') + 1)) {
+                try { $found = Invoke-HogWeb "$($server.TrimEnd('/'))/domain/$try" } catch {
+                    $response = Get-HogProperty $_.Exception 'Response'
+                    if (-not $response -or [int]$response.StatusCode -ne 404) { $why = 'the registry did not answer'; break }
+                    continue
+                }
+                $registered = $try
+                $expiry = @(Get-HogProperty $found 'events' | Where-Object { $_ -and $_.eventAction -eq 'expiration' })[0]
+                if ($expiry) { $date = ConvertTo-HogDate $expiry.eventDate }
+                $why = $noDate
+                break
             }
+        } else {
+            $why = $noDate
+            try {
+                if (-not $whois.ContainsKey($top)) {
+                    $refer = [regex]::Match((Invoke-HogWhois 'whois.iana.org' $top), '(?im)^whois:\s*([a-z0-9.-]+)')
+                    $whois[$top] = if ($refer.Success) { $refer.Groups[1].Value } else { '' }
+                }
+                for ($try = $name; $whois[$top] -and $try.Contains('.') -and -not $date; $try = $try.Substring($try.IndexOf('.') + 1)) {
+                    $date = Get-HogWhoisDate (Invoke-HogWhois $whois[$top] $try)
+                    if ($date) { $registered = $try }
+                }
+            } catch { $why = 'the registry did not answer (whois, TCP port 43)' }
         }
-        if (-not $found) { Add-HogMissing $Result $name $why; continue }
-        $expiry = @(Get-HogProperty $found 'events' | Where-Object { $_ -and $_.eventAction -eq 'expiration' })[0]
-        $date = if ($expiry) { ConvertTo-HogDate $expiry.eventDate }
-        if (-not $date) { Add-HogMissing $Result $name "the .$top registry does not publish expiry dates: add the date to your list"; continue }
+        if (-not $date) { Add-HogMissing $Result $name $why; continue }
         $notice = if ($d.ContainsKey('notice') -and $d.notice) { $d.notice } else { 30 }
         $Result.items.Add((New-HogItem 'Domain' $registered $registered $date $notice $d.owner 'Domain registration' 'Check that automatic renewal is on and that the payment method is valid.' ''))
     }
@@ -489,7 +529,8 @@ function New-HogReport($Result, [datetime]$Now, [int]$Days) {
     foreach ($item in $Result.items) {
         $left = [int][Math]::Floor(($item.date - $Now).TotalDays)
         $item.status = if ($item.replaced) { 'replaced' }
-            elseif ($item.date -lt $Now.AddDays(-90)) { 'old' }                    # if it still mattered, someone would have noticed
+            # A credential that ended long ago without anyone noticing is a leftover. A server that still shows an old certificate is not.
+            elseif ($item.date -lt $Now.AddDays(-90) -and $item.kind -match '^(App|Enterprise app|Local) ') { 'old' }
             elseif ($item.date -lt $Now) { 'expired' }
             elseif ($left -le $item.notice) { 'act' }
             elseif ($left -gt $Days) { 'beyond' }

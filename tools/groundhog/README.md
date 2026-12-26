@@ -29,7 +29,7 @@ Works with Windows PowerShell 5.1 and PowerShell 7. Combine the sources you need
 | Option | What it reads |
 |---|---|
 | `-Site` | The certificate of web servers and of anything that speaks TLS. On ports 25 and 587 it uses STARTTLS |
-| `-Domain` | The registration of a domain, from the public RDAP service of its registry |
+| `-Domain` | The registration of a domain, from its registry: RDAP, or whois where RDAP is missing, as for `.it` |
 | `-LocalCertificates` | The certificates in the computer store of this Windows machine |
 | `-Microsoft365` | App secrets and certificates, SAML certificates, subscriptions and trials, Apple certificates and tokens in Intune, time-limited admin roles, federated domains, registration of your verified domains |
 | `-LastUse` | With `-Microsoft365`: when each app credential was last used |
@@ -75,7 +75,7 @@ What you do not grant is listed as not checked; the rest still works. Apple enro
 
 ## Limits
 
-- Some registries do not publish expiry dates. Groundhog says so: add those domains to your list as dates.
+- Some registries, such as `.eu` and `.de`, do not publish expiry dates. Groundhog says so: add those domains to your list as dates.
 - It connects to servers directly, not through a proxy.
 - It cannot tell whether a subscription renews by itself: it shows the date and asks you to check.
 - Behind a firewall that inspects TLS, it reads the certificate of the firewall. The issuer in the report shows it.

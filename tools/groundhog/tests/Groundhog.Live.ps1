@@ -17,16 +17,18 @@ Describe 'Real sources' {
         $calendar = Join-Path $Root 'live.ics'
         $r = Invoke-Hog @('-Site', 'github.com,expired.badssl.com,smtp.gmail.com:587,smtp.office365.com:587,nosuch.invalid', '-Calendar', $calendar)
         (Get-Item2 $r 'github.com').days | Should -BeGreaterThan 0
-        (Get-Item2 $r 'expired.badssl.com').date | Should -Be '2015-04-12'
+        @($r.expired | ForEach-Object { "$($_.name) $($_.date)" }) | Should -Be 'expired.badssl.com 2015-04-12'
         (Get-Item2 $r 'smtp.gmail.com:587').days | Should -BeGreaterThan 0
         (Get-Item2 $r 'smtp.office365.com:587').days | Should -BeGreaterThan 0
         @($r.missing | ForEach-Object { $_.what }) | Should -Be 'nosuch.invalid'
     }
     It 'reads domain registrations' {
-        $r = Invoke-Hog @('-Domain', 'github.com,www.bbc.co.uk,wikipedia.org,nic.it')
+        $r = Invoke-Hog @('-Domain', 'github.com,www.bbc.co.uk,wikipedia.org,www.google.it,europa.eu')
         (Get-Item2 $r 'github.com').days | Should -BeGreaterThan 0
         (Get-Item2 $r 'wikipedia.org').days | Should -BeGreaterThan 0
         (Get-Item2 $r 'bbc.co.uk').days | Should -BeGreaterThan 0
+        (Get-Item2 $r 'google.it').days | Should -BeGreaterThan 0                  # whois
+        @($r.missing | ForEach-Object { $_.what }) | Should -Be 'europa.eu'
     }
     It 'reads the certificates of a Windows computer' -Skip:([Environment]::OSVersion.Platform -ne 'Win32NT') {
         $old = New-SelfSignedCertificate -Subject 'CN=groundhog-test' -CertStoreLocation Cert:\LocalMachine\My -NotAfter (Get-Date).AddDays(10)
