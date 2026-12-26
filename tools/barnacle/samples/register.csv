@@ -1,0 +1,12 @@
+id,exception,reason,owner,expires,approved
+CA-67023584A5,The group CA-Emergency-Access (2 people) is left out of 3 Conditional Access policies,"Emergency access, tested twice a year",lynne.robbins@contoso.example,2027-06-30,2-c25582b7
+ROLE-ABBACE5F7B,Emergency access 1 always holds the role Global Administrator,"Emergency access, tested twice a year",lynne.robbins@contoso.example,2027-06-30,1-1cab524a
+ROLE-BB55037535,Emergency access 2 always holds the role Global Administrator,"Emergency access, tested twice a year",lynne.robbins@contoso.example,2027-06-30,1-1cab524a
+CA-6676660525,The network Head office skips the policy Require MFA for everybody,Meeting room devices without a keyboard,Network team,2027-03-31,1-7fa4d6fb
+CA-9B45D5E083,The application CRM is left out of the policy Require MFA for everybody,The vendor adds modern sign-in with version 9,alex.wilber@contoso.example,2027-02-28,1-4b5a7a3c
+CA-12A2EAA6E8,The group CA-Exclude-MFA (15 people) is left out of the policy Require MFA for everybody,"MFA rollout, last departments",lynne.robbins@contoso.example,2027-01-31,12-0b8e41d2
+CA-B494D5FA79,ERP import is left out of the policy Block legacy authentication,"ERP import by mail, until the new interface is ready",lynne.robbins@contoso.example,2025-12-31,1-d3d2e8d5
+CA-3DC790E955,Scanner second floor is left out of the policy Require MFA for everybody,Scan to email,nadia.rossi@contoso.example,2027-04-30,1-4b5a7a3c
+AUTH-06EAE82A76,The group Board members is left out of passkeys (FIDO2),Requested by the board,,,4-bc23231f
+CA-1C0F9E7A25,Kim Akers is left out of the policy Require MFA for everybody,Lost phone,Help desk,2025-11-30,1-4b5a7a3c
+TRUST-7D2A90C1B4,The organisation 00000000-0000-4000-8000-000000000384 is trusted more than the others,Joint project,alex.wilber@contoso.example,2027-05-31,1-90aa12ef
