@@ -210,8 +210,6 @@ Describe 'Domains' {
                 default { $e = [Exception]::new('404'); $e | Add-Member Response ([pscustomobject]@{ StatusCode = 404 }); throw $e }
             }
         }
-    }
-    BeforeAll {
         function Invoke-HogWhois([string]$Server, [string]$Question) {
             switch ("$Server $Question") {
                 'whois.iana.org it' { "domain: IT`
