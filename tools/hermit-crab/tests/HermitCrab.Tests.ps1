@@ -69,6 +69,15 @@ Describe 'Accounts that must not be touched' {
         Get-Title (New-Fact @{ roles = $role; signIns = @(New-Use @{}); silentSignIns = @() }) 'stop' | Should -BeNullOrEmpty
         Get-Title (New-Fact @{ roles = $role }) 'stop' | Should -BeNullOrEmpty     # the sign-ins could not be read
     }
+    It 'a Global Administrator with the name of an emergency account: <Name>' -TestCases @(
+        @{ Name = 'ea-adm01'; Stop = $true }, @{ Name = 'BreakGlass 1'; Stop = $true }, @{ Name = 'Emergency access'; Stop = $true }
+        @{ Name = 'Andrea Neri'; Stop = $false }, @{ Name = 'lea-anna'; Stop = $false }
+    ) {
+        $role = @([pscustomobject]@{ role = 'Global Administrator'; template = $CrabGlobalAdmin; scope = '/'; viaGroup = $false; others = @((New-Person 'Bob'), (New-Person 'Eve')) })
+        $user = @{ displayName = $Name; userPrincipalName = 'x@contoso.com' }
+        [bool](Get-Title (New-Fact @{ roles = $role; signIns = @(New-Use @{}) } $user) 'stop') | Should -Be $Stop
+        [bool](Get-Title (New-Fact @{} $user) 'stop') | Should -Be $false         # the name alone is not enough
+    }
     It 'warns when a single Global Administrator would remain' {
         $facts = { param($Others) New-Fact @{ roles = @([pscustomobject]@{ role = 'Global Administrator'; template = $CrabGlobalAdmin; scope = '/'; viaGroup = $false; others = $Others }) } }
         Get-Title (& $facts @(New-Person)) 'orphan' | Should -Be 'Only one Global Administrator would remain'
@@ -109,6 +118,13 @@ Describe 'What remains without anyone in charge' {
         Get-Title (New-Fact @{ owned = @((New-Owned 'A' $null)) }) 'orphan' | Should -BeNullOrEmpty
         Get-Title (New-Fact @{ owned = @((New-Owned 'A' @())) }) 'orphan' | Should -Be '1 team would have no active owner'
     }
+    It 'does not worry about the groups that Viva Engage creates' {
+        $group = New-Owned 'All Company' @() 'Microsoft 365 group'
+        $group | Add-Member system $true
+        $facts = New-Fact @{ owned = @($group, (New-Owned 'Budget' @())) }
+        Get-Title $facts 'orphan' | Should -Be '1 team would have no active owner'
+        Get-Title $facts 'know' | Should -Be 'Viva Engage created 1 group that belongs to this user'
+    }
     It 'agrees with a simple count on random tenants' {
         # Checked against the definition: an object is an orphan when no enabled person other than this user owns it
         $random = [Random]::new(5)
@@ -138,7 +154,7 @@ Describe 'Reading Microsoft Graph' {
                 '*/directReports*' { '{"value":[{"id":"r1","displayName":"Bob"}]}'; return }
                 '*/transitiveMemberOf/*' { '{"value":[{"id":"g-ea","displayName":"Excluded","membershipRule":null},{"id":"g-dyn","displayName":"Staff","membershipRule":"(user.accountEnabled -eq true)"}]}'; return }
                 '*page2*' { '{"value":[{"@odata.type":"#microsoft.graph.application","id":"a1","displayName":"ERP connector"}]}'; return }
-                '*/ownedObjects' { '{"@odata.nextLink":"https://graph.microsoft.com/v1.0/users/x/ownedObjects?page2","value":[{"@odata.type":"#microsoft.graph.group","id":"t1","displayName":"Budget","groupTypes":["Unified"],"resourceProvisioningOptions":["Team"]},{"@odata.type":"#microsoft.graph.group","id":"t2","displayName":"Locked","groupTypes":[],"resourceProvisioningOptions":[]},{"@odata.type":"#microsoft.graph.device","id":"d1","displayName":"PC"}]}'; return }
+                '*/ownedObjects' { '{"@odata.nextLink":"https://graph.microsoft.com/v1.0/users/x/ownedObjects?page2","value":[{"@odata.type":"#microsoft.graph.group","id":"t1","displayName":"Budget","groupTypes":["Unified"],"resourceProvisioningOptions":["Team"]},{"@odata.type":"#microsoft.graph.group","id":"t2","displayName":"Locked","groupTypes":[],"resourceProvisioningOptions":[]},{"@odata.type":"#microsoft.graph.group","id":"t3","displayName":"All Company","groupTypes":["Unified"],"resourceProvisioningOptions":[]},{"@odata.type":"#microsoft.graph.device","id":"d1","displayName":"PC"}]}'; return }
                 '*/groups/t1/owners*' { "{`"value`":[{`"@odata.type`":`"#microsoft.graph.user`",`"id`":`"$Me`",`"displayName`":`"Ann`",`"accountEnabled`":true},{`"@odata.type`":`"#microsoft.graph.user`",`"id`":`"o1`",`"displayName`":`"Gone`",`"accountEnabled`":false}]}"; return }
                 '*/groups/t2/owners*' { throw 'Response status code does not indicate success: 403 (Forbidden).' }
                 '*/applications/a1/owners*' { '{"value":[{"@odata.type":"#microsoft.graph.user","id":"o2","displayName":"Bob","accountEnabled":true}]}'; return }
@@ -163,7 +179,8 @@ Describe 'Reading Microsoft Graph' {
         $script:Report = New-CrabReport (ConvertFrom-Json (ConvertTo-Json $Facts -Depth 12))
     }
     It 'reads every part and keeps going when one fails' {
-        $Facts.owned.Count | Should -Be 3
+        $Facts.owned.Count | Should -Be 4
+        @($Facts.owned | Where-Object { $_.system } | ForEach-Object { $_.name }) | Should -Be 'All Company'
         $Facts.silentSignIns[0].count | Should -Be 2
         $Facts.silentSignIns[0].failed | Should -Be 1
         $Facts.silentSignIns[0].weekend | Should -BeTrue
