@@ -6,6 +6,7 @@ BeforeAll {
     $script:Root = Split-Path -Parent $PSScriptRoot
     $script:BarnFile = Join-Path $Root 'Barnacle.ps1'
     . $BarnFile
+    Set-StrictMode -Version Latest                                                 # as in the real program
     $script:Shell = (Get-Process -Id $PID).Path
     $script:Now = [datetime]::SpecifyKind([datetime]'2027-01-04 08:00', 'Utc')
     $script:UserAdmin = 'fe930be7-5e62-47db-91af-98c3a49a38b1'
@@ -359,6 +360,20 @@ Describe 'Reading Microsoft Graph' {
 }
 
 Describe 'The whole program' {
+    It 'finishes when any part of the tenant is missing, and calls nothing gone because of it' {
+        $text = [IO.File]::ReadAllText((Join-Path $Root 'samples/demo-graph.json'))
+        $full = (Get-Report (ConvertFrom-Json $text)).exceptions
+        $entries = @(foreach ($i in $full) { New-Entry $i.id })
+        foreach ($part in @((ConvertFrom-Json $text).answers.PSObject.Properties | ForEach-Object { $_.Name })) {
+            $data = ConvertFrom-Json $text
+            $data.answers.PSObject.Properties.Remove($part)
+            $data.failed | Add-Member $part 'access denied' -Force
+            $report = Get-Report $data $entries -Register
+            $html = ConvertTo-BarnHtml $report
+            $html | Should -BeLike '*access denied*' -Because $part
+            @($report.gone | Where-Object { $_.gone } | ForEach-Object { $_.id }) -join ',' | Should -Be '' -Because $part
+        }
+    }
     It 'reads a tenant from start to end, and gives the same result from the saved file' {
         # A stand-in for the module of Microsoft, which answers from the demo data
         $folder = Join-Path $TestDrive 'modules/Microsoft.Graph.Authentication'
