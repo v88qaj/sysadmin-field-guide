@@ -70,7 +70,7 @@ param(
     [switch]$PassThru
 )
 
-$BarnVersion = '0.1.0'
+$BarnVersion = '0.1.1'
 $BarnStale = 90                                                                    # days after which "for the moment" is no longer true
 $BarnMany = 20                                                                     # people in one exclusion
 $BarnReadPeople = 200                                                              # sign-ins are read for this many people at most
@@ -528,13 +528,13 @@ function Get-BarnExclusion($M) {
             $seen = @(Get-BarnList $M.use[$id] 'policies' | Where-Object { $_.id -in $x.policies.id })
             if (-not $seen) { continue }
             $one = @($seen | Where-Object { $_.id -in $mfaIds } | ForEach-Object { [int]$_.single } | Sort-Object)
-            @{ count = @($seen | ForEach-Object { [int]$_.count } | Sort-Object)[-1]; single = $(if ($one) { $one[-1] } else { 0 }); last = @($seen | ForEach-Object { Format-BarnDate (ConvertTo-BarnDate $_.last) } | Sort-Object)[-1] }
+            @{ count = @($seen | ForEach-Object { [int]$_.count } | Sort-Object)[-1]; single = $(if ($one) { $one[-1] } else { 0 }); last = $seen | ForEach-Object { Format-BarnDate (ConvertTo-BarnDate $_.last) } | Sort-Object | Select-Object -Last 1 }
         })
         $use = 'Use unknown: the sign-ins could not be read.'
         if ($used) {
             $count = 0
             foreach ($one in $used) { $count += $one.count; $single += $one.single }
-            $last = @($used | ForEach-Object { $_.last } | Sort-Object)[-1]
+            $last = $used | ForEach-Object { $_.last } | Sort-Object | Select-Object -Last 1
             $use = "Used in $(Format-BarnCount $count 'sign-in' 'sign-ins')$(if ($isGroup) { " by $($used.Count) of $(Format-BarnCount $people.Count 'person' 'people')" }) in the last $($M.days) days, the last on $last."
         } elseif ($people -and $read.Count -eq $people.Count) {
             $use = "Nobody used it in the last $($M.days) days."
@@ -618,7 +618,7 @@ function Get-BarnCondition($M) {
     }
     foreach ($id in $places.Keys) {
         if ($id -eq '3d46dbda-8382-466a-856d-eb00cbc6b910') { continue }           # compliant network of Global Secure Access
-        $place = @($locations | Where-Object { $_.id -eq $id })[0]
+        $place = $locations | Where-Object { $_.id -eq $id } | Select-Object -First 1
         $policies = $places[$id]
         $contents = @($policies | ForEach-Object { "policy:$($_.id)" })
         $common = @{ Area = 'CA'; Key = "location/$id"; Names = @($policies | ForEach-Object { "$($_.displayName) ($($BarnStrengthText[(Get-BarnStrength $_)]))" }); Since = Get-BarnSince $M $id $policies }
@@ -865,7 +865,7 @@ function Read-BarnRegister([string]$Path) {
 }
 
 # Which answers prove that an exception is gone. Without them, a missing exception is only a missing answer.
-$BarnProof = @{ CA = @('conditionalAccess', 'namedLocations'); ROLE = @('activeRoles'); PIM = @('rolePolicies'); AUTH = @('authenticationMethods'); TRUST = @('partners'); ACCT = @('users', 'domains'); CONSENT = @('permissionGrants', 'servicePrincipals'); APP = @('appAssignments', 'graphPermissions', 'servicePrincipals'); SECRET = @('applications') }
+$BarnProof = @{ CA = @('conditionalAccess', 'namedLocations'); ROLE = @('activeRoles'); PIM = @('rolePolicies', 'roleDefinitions'); AUTH = @('authenticationMethods'); TRUST = @('partners'); ACCT = @('users', 'domains'); CONSENT = @('permissionGrants', 'servicePrincipals'); APP = @('appAssignments', 'graphPermissions', 'servicePrincipals'); SECRET = @('applications') }
 
 function Set-BarnStatus($Items, $Entries, $M, [datetime]$Now) {
     $byId = @{}
@@ -966,7 +966,7 @@ function New-BarnReport($Data, $Entries, [bool]$HasRegister, [datetime]$Now) {
         elseif (-not $open) { "$total, all in order" }
         else { "$($open.Count) of $total without anyone answering for $(if ($open.Count -eq 1) { 'it' } else { 'them' })" }
     [pscustomobject][ordered]@{
-        tool = 'Barnacle'; version = $BarnVersion; read = Format-BarnDate $M.now; tenant = "$(Get-BarnProperty @(Get-BarnList $Data.answers 'organization')[0] 'displayName')"
+        tool = 'Barnacle'; version = $BarnVersion; read = Format-BarnDate $M.now; tenant = "$(Get-BarnList $Data.answers 'organization' | Select-Object -First 1 | ForEach-Object { Get-BarnProperty $_ 'displayName' })"
         headline = $headline; total = $items.Count; open = $open.Count; high = @($open | Where-Object { $_.risk -eq 'high' }).Count; idle = @($open | Where-Object { $_.idle }).Count; hasRegister = $HasRegister
         exceptions = $items; gone = $gone; missing = $missing; blind = @($BarnBlind.Keys | ForEach-Object { [pscustomobject]@{ what = $_; where = $BarnBlind[$_] } })
     }
