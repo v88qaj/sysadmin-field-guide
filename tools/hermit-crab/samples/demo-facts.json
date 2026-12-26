@@ -1,0 +1,290 @@
+{
+ "tool": "Hermit Crab",
+ "users": [
+  {
+   "user": {
+    "id": "4462ebfc-5f91-4ef0-9cfb-ac6e7687a66e",
+    "displayName": "Megan Bowen",
+    "userPrincipalName": "megan@contoso.com",
+    "accountEnabled": true,
+    "userType": "Member",
+    "onPremisesSyncEnabled": true,
+    "passwordPolicies": null
+   },
+   "read": "2027-01-04T08:00:00Z",
+   "days": 14,
+   "reports": [
+    {
+     "name": "Alex Wilber"
+    },
+    {
+     "name": "Lynne Robbins"
+    }
+   ],
+   "groups": [
+    {
+     "id": "ad38835e-ddd6-4f55-afa7-3207237751aa",
+     "name": "Licences E5 (active staff)",
+     "rule": "(user.accountEnabled -eq true) and (user.department -eq \"Finance\")"
+    },
+    {
+     "id": "76b67451-80b6-4386-969c-803601a5ba50",
+     "name": "Finance",
+     "rule": null
+    }
+   ],
+   "owned": [
+    {
+     "id": "558298e2-14b0-44d7-9acd-8acde5f6db1d",
+     "set": "groups",
+     "kind": "team",
+     "name": "Budget 2027",
+     "others": []
+    },
+    {
+     "id": "b339a476-9ddc-46f8-afb6-fbfe8de4ab47",
+     "set": "groups",
+     "kind": "team",
+     "name": "Finance projects",
+     "others": [
+      {
+       "name": "Alex Wilber",
+       "type": "user",
+       "enabled": true
+      }
+     ]
+    },
+    {
+     "id": "2b5ebaa0-6107-4dc3-ba6a-ce6c0a78250f",
+     "set": "groups",
+     "kind": "team",
+     "name": "Suppliers",
+     "others": [
+      {
+       "name": "Isaiah Langer",
+       "type": "user",
+       "enabled": false
+      }
+     ]
+    },
+    {
+     "id": "f3868254-73b7-4490-b23b-2cc4b4174a67",
+     "set": "applications",
+     "kind": "app registration",
+     "name": "Payroll sync",
+     "others": []
+    }
+   ],
+   "roles": [
+    {
+     "role": "Billing Administrator",
+     "template": "b0f54661-2d74-4c50-afa3-1ec803f12efe",
+     "scope": "/",
+     "viaGroup": false,
+     "others": []
+    }
+   ],
+   "eligible": [],
+   "roleApprovals": [],
+   "packages": [
+    {
+     "name": "Finance applications (Employees)",
+     "alone": true
+    }
+   ],
+   "reviews": [
+    {
+     "name": "Quarterly review: Finance",
+     "alone": true
+    }
+   ],
+   "policies": [
+    {
+     "name": "Require MFA",
+     "state": "enabled",
+     "excluded": false,
+     "included": false,
+     "excludedByGroup": false
+    }
+   ],
+   "grants": [
+    {
+     "name": "Expense scanner",
+     "offline": true
+    }
+   ],
+   "devices": [
+    {
+     "name": "LAPTOP-117"
+    },
+    {
+     "name": "Megan's iPhone"
+    }
+   ],
+   "signIns": [
+    {
+     "app": "Office 365 Exchange Online",
+     "count": 21,
+     "days": 10,
+     "hours": 9,
+     "weekend": false,
+     "last": "2027-01-03",
+     "protocols": [],
+     "clients": [
+      "Browser"
+     ],
+     "failed": 0
+    }
+   ],
+   "silentSignIns": [
+    {
+     "app": "Microsoft Outlook",
+     "count": 310,
+     "days": 14,
+     "hours": 22,
+     "weekend": true,
+     "last": "2027-01-04",
+     "protocols": [],
+     "clients": [
+      "Mobile Apps and Desktop clients"
+     ],
+     "failed": 0
+    },
+    {
+     "app": "Invoice printer",
+     "count": 96,
+     "days": 14,
+     "hours": 13,
+     "weekend": true,
+     "last": "2027-01-04",
+     "protocols": [],
+     "clients": [
+      "Authenticated SMTP"
+     ],
+     "failed": 0
+    },
+    {
+     "app": "Microsoft Power Automate",
+     "count": 140,
+     "days": 14,
+     "hours": 24,
+     "weekend": true,
+     "last": "2027-01-04",
+     "protocols": [],
+     "clients": [
+      "Browser"
+     ],
+     "failed": 0
+    }
+   ],
+   "failed": {}
+  },
+  {
+   "user": {
+    "id": "2b1e1885-283b-43a6-ac2e-a417b99de255",
+    "displayName": "svc-reports",
+    "userPrincipalName": "svc-reports@contoso.com",
+    "accountEnabled": true,
+    "userType": "Member",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": "DisablePasswordExpiration"
+   },
+   "read": "2027-01-04T08:00:00Z",
+   "days": 14,
+   "reports": [],
+   "groups": [],
+   "owned": [],
+   "roles": [],
+   "eligible": [],
+   "roleApprovals": [],
+   "packages": [],
+   "reviews": [],
+   "policies": [],
+   "grants": [],
+   "devices": [],
+   "signIns": [],
+   "silentSignIns": [
+    {
+     "app": "Microsoft Azure PowerShell",
+     "count": 28,
+     "days": 14,
+     "hours": 2,
+     "weekend": true,
+     "last": "2027-01-04",
+     "protocols": [
+      "ropc"
+     ],
+     "clients": [
+      "Mobile Apps and Desktop clients"
+     ],
+     "failed": 0
+    }
+   ],
+   "failed": {}
+  },
+  {
+   "user": {
+    "id": "21e6a46f-1c67-4ea9-8d24-3a163cee5e2c",
+    "displayName": "Emergency access 1",
+    "userPrincipalName": "ea1@contoso.onmicrosoft.com",
+    "accountEnabled": true,
+    "userType": "Member",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null
+   },
+   "read": "2027-01-04T08:00:00Z",
+   "days": 14,
+   "reports": [],
+   "groups": [
+    {
+     "id": "fdb119a9-ec80-4bdf-9f29-65b3819ad93b",
+     "name": "Emergency access",
+     "rule": null
+    }
+   ],
+   "owned": [],
+   "roles": [
+    {
+     "role": "Global Administrator",
+     "template": "62e90394-69f5-4237-9190-012177145e10",
+     "scope": "/",
+     "viaGroup": false,
+     "others": [
+      {
+       "name": "Admin",
+       "type": "user",
+       "enabled": true
+      }
+     ]
+    }
+   ],
+   "eligible": [],
+   "roleApprovals": [],
+   "packages": [],
+   "reviews": [],
+   "policies": [
+    {
+     "name": "Require MFA",
+     "state": "enabled",
+     "excluded": false,
+     "included": false,
+     "excludedByGroup": true
+    },
+    {
+     "name": "Block legacy authentication",
+     "state": "enabled",
+     "excluded": false,
+     "included": false,
+     "excludedByGroup": true
+    }
+   ],
+   "grants": [],
+   "devices": [],
+   "signIns": [],
+   "silentSignIns": [],
+   "failed": {
+    "Reviewers of access reviews": "access denied: your account lacks a role, or the permission was not granted"
+   }
+  }
+ ]
+}
