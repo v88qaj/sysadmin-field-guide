@@ -21,7 +21,7 @@ public class FakeServer : IDisposable
     public string Requests = "";
 
     // mode: silent (accept and say nothing), close (drop after the first bytes), tls, http (send the reply),
-    // proxy (send the reply to CONNECT, then behave as a TLS server)
+    // proxy (send the reply to CONNECT, then behave as a TLS server), smtp (mail server that offers STARTTLS)
     public FakeServer(string mode, string reply, X509Certificate2 certificate)
     {
         this.mode = mode; this.reply = reply; this.certificate = certificate;
@@ -50,6 +50,16 @@ public class FakeServer : IDisposable
                 var bytes = Encoding.ASCII.GetBytes(reply);
                 stream.Write(bytes, 0, bytes.Length);
                 if (mode == "http") { client.Close(); return; }
+            }
+            if (mode == "smtp")
+            {
+                var reader = new StreamReader(stream, Encoding.ASCII);
+                foreach (var answer in new[] { "220-fake\r\n220 ready\r\n", "250-fake\r\n250 STARTTLS\r\n", "220 go\r\n" })
+                {
+                    if (!answer.StartsWith("220-")) { if (reader.ReadLine() == null) return; }
+                    var bytes = Encoding.ASCII.GetBytes(answer);
+                    stream.Write(bytes, 0, bytes.Length);
+                }
             }
             var ssl = new SslStream(stream);
             ssl.AuthenticateAsServer(certificate, false, SslProtocols.Tls12, false);
