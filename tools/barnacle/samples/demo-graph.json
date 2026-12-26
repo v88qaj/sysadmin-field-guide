@@ -1,0 +1,1605 @@
+{
+ "tool": "Barnacle",
+ "saved": "2027-01-04T08:00:00Z",
+ "days": 14,
+ "answers": {
+  "organization": [
+   {
+    "id": "00000000-0000-4000-8000-000000000384",
+    "displayName": "Contoso"
+   }
+  ],
+  "users": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "displayName": "Megan Bowen",
+    "userPrincipalName": "megan.bowen@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "displayName": "Alex Wilber",
+    "userPrincipalName": "alex.wilber@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "displayName": "Lynne Robbins",
+    "userPrincipalName": "lynne.robbins@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "displayName": "Emergency access 1",
+    "userPrincipalName": "ea-one@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2026-10-01T09:00:00Z",
+     "lastNonInteractiveSignInDateTime": "2026-10-01T09:00:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "displayName": "Emergency access 2",
+    "userPrincipalName": "ea-two@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2026-10-01T09:10:00Z",
+     "lastNonInteractiveSignInDateTime": "2026-10-01T09:10:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "displayName": "Scanner second floor",
+    "userPrincipalName": "scanner2@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": "DisablePasswordExpiration, DisableStrongPassword",
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "displayName": "ERP import",
+    "userPrincipalName": "svc-erp@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": "DisablePasswordExpiration",
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "displayName": "Pat Consultant",
+    "userPrincipalName": "pat.ext@contoso.example",
+    "userType": "Member",
+    "accountEnabled": false,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2025-06-20T10:00:00Z",
+     "lastNonInteractiveSignInDateTime": "2025-06-20T10:00:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "displayName": "Robin (Fabrikam)",
+    "userPrincipalName": "robin_fabrikam.example#EXT#@contoso.example",
+    "userType": "Guest",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2026-08-01T10:00:00Z",
+     "lastNonInteractiveSignInDateTime": "2026-08-01T10:00:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000000a",
+    "displayName": "Nadia Rossi",
+    "userPrincipalName": "nadia.rossi@contoso.example",
+    "userType": "Member",
+    "accountEnabled": false,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2026-09-30T10:00:00Z",
+     "lastNonInteractiveSignInDateTime": "2026-09-30T10:00:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000014",
+    "displayName": "Adele Vance",
+    "userPrincipalName": "adele.vance@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000015",
+    "displayName": "Christie Cline",
+    "userPrincipalName": "christie.cline@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "displayName": "Debra Berger",
+    "userPrincipalName": "debra.berger@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "displayName": "Diego Siciliani",
+    "userPrincipalName": "diego.siciliani@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000018",
+    "displayName": "Grady Archie",
+    "userPrincipalName": "grady.archie@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000019",
+    "displayName": "Henrietta Mueller",
+    "userPrincipalName": "henrietta.mueller@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001a",
+    "displayName": "Isaiah Langer",
+    "userPrincipalName": "isaiah.langer@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001b",
+    "displayName": "Johanna Lorenz",
+    "userPrincipalName": "johanna.lorenz@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001c",
+    "displayName": "Joni Sherman",
+    "userPrincipalName": "joni.sherman@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001d",
+    "displayName": "Lee Gu",
+    "userPrincipalName": "lee.gu@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001e",
+    "displayName": "Lidia Holloway",
+    "userPrincipalName": "lidia.holloway@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000001f",
+    "displayName": "Miriam Graham",
+    "userPrincipalName": "miriam.graham@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "displayName": "Nestor Wilke",
+    "userPrincipalName": "nestor.wilke@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000021",
+    "displayName": "Patti Fernandez",
+    "userPrincipalName": "patti.fernandez@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000022",
+    "displayName": "Pradeep Gupta",
+    "userPrincipalName": "pradeep.gupta@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "displayName": "Raul Razo",
+    "userPrincipalName": "raul.razo@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000024",
+    "displayName": "Sofia Conti",
+    "userPrincipalName": "sofia.conti@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000025",
+    "displayName": "Tomas Berg",
+    "userPrincipalName": "tomas.berg@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000026",
+    "displayName": "Ulla Hansen",
+    "userPrincipalName": "ulla.hansen@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000027",
+    "displayName": "Victor Marin",
+    "userPrincipalName": "victor.marin@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000028",
+    "displayName": "Wendy Kahn",
+    "userPrincipalName": "wendy.kahn@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2024-03-04T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null,
+    "signInActivity": {
+     "lastSignInDateTime": "2027-01-03T16:20:00Z",
+     "lastNonInteractiveSignInDateTime": "2027-01-03T16:20:00Z"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000003c",
+    "displayName": "Reception tablet",
+    "userPrincipalName": "reception@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2026-05-05T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-00000000003d",
+    "displayName": "Test migration",
+    "userPrincipalName": "test.migration@contoso.example",
+    "userType": "Member",
+    "accountEnabled": true,
+    "createdDateTime": "2025-11-02T09:00:00Z",
+    "onPremisesSyncEnabled": null,
+    "passwordPolicies": null
+   }
+  ],
+  "domains": [
+   {
+    "id": "contoso.example",
+    "authenticationType": "Managed",
+    "passwordValidityPeriodInDays": 180
+   }
+  ],
+  "conditionalAccess": [
+   {
+    "id": "00000000-0000-4000-8000-000000000064",
+    "displayName": "Require MFA for everybody",
+    "state": "enabled",
+    "createdDateTime": "2024-05-06T08:00:00Z",
+    "modifiedDateTime": "2026-12-18T14:02:00Z",
+    "conditions": {
+     "clientAppTypes": [
+      "all"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": [
+       "00000000-0000-4000-8000-000000000191"
+      ]
+     },
+     "users": {
+      "includeUsers": [
+       "All"
+      ],
+      "excludeUsers": [
+       "00000000-0000-4000-8000-000000000001",
+       "00000000-0000-4000-8000-000000000006"
+      ],
+      "includeGroups": [],
+      "excludeGroups": [
+       "00000000-0000-4000-8000-0000000000c8",
+       "00000000-0000-4000-8000-0000000000c9",
+       "00000000-0000-4000-8000-0000000000cc"
+      ],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": {
+       "guestOrExternalUserTypes": "b2bCollaborationGuest,b2bCollaborationMember",
+       "externalTenants": null
+      }
+     },
+     "locations": {
+      "includeLocations": [
+       "All"
+      ],
+      "excludeLocations": [
+       "AllTrusted"
+      ]
+     },
+     "platforms": null,
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [
+      "mfa"
+     ],
+     "authenticationStrength": null
+    },
+    "sessionControls": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000065",
+    "displayName": "Block legacy authentication",
+    "state": "enabled",
+    "createdDateTime": "2024-05-06T08:10:00Z",
+    "modifiedDateTime": "2024-06-11T08:00:00Z",
+    "conditions": {
+     "clientAppTypes": [
+      "exchangeActiveSync",
+      "other"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": []
+     },
+     "users": {
+      "includeUsers": [
+       "All"
+      ],
+      "excludeUsers": [
+       "00000000-0000-4000-8000-000000000007"
+      ],
+      "includeGroups": [],
+      "excludeGroups": [
+       "00000000-0000-4000-8000-0000000000c9"
+      ],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+     },
+     "locations": null,
+     "platforms": null,
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [
+      "block"
+     ],
+     "authenticationStrength": null
+    },
+    "sessionControls": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000066",
+    "displayName": "Require a managed device",
+    "state": "enabled",
+    "createdDateTime": "2025-02-03T08:00:00Z",
+    "modifiedDateTime": "2025-09-15T08:00:00Z",
+    "conditions": {
+     "clientAppTypes": [
+      "all"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": []
+     },
+     "users": {
+      "includeUsers": [
+       "All"
+      ],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [
+       "00000000-0000-4000-8000-0000000000ca",
+       "00000000-0000-4000-8000-0000000000cd",
+       "00000000-0000-4000-8000-0000000000c9"
+      ],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+     },
+     "locations": null,
+     "platforms": {
+      "includePlatforms": [
+       "all"
+      ],
+      "excludePlatforms": [
+       "linux"
+      ]
+     },
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [
+      "compliantDevice"
+     ],
+     "authenticationStrength": null
+    },
+    "sessionControls": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000067",
+    "displayName": "Phishing-resistant MFA for administrators",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2025-10-20T08:00:00Z",
+    "modifiedDateTime": "2025-11-10T08:00:00Z",
+    "conditions": {
+     "clientAppTypes": [
+      "all"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": []
+     },
+     "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [],
+      "includeRoles": [
+       "62e90394-69f5-4237-9190-012177145e10"
+      ],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+     },
+     "locations": null,
+     "platforms": null,
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [],
+     "authenticationStrength": {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "displayName": "Phishing-resistant MFA"
+     }
+    },
+    "sessionControls": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000068",
+    "displayName": "Block countries without offices",
+    "state": "disabled",
+    "createdDateTime": "2025-01-10T08:00:00Z",
+    "modifiedDateTime": "2025-03-01T08:00:00Z",
+    "conditions": {
+     "clientAppTypes": [
+      "all"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": []
+     },
+     "users": {
+      "includeUsers": [
+       "All"
+      ],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+     },
+     "locations": null,
+     "platforms": null,
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [
+      "block"
+     ],
+     "authenticationStrength": null
+    },
+    "sessionControls": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000069",
+    "displayName": "Sign-in risk (test)",
+    "state": "enabledForReportingButNotEnforced",
+    "createdDateTime": "2026-12-20T08:00:00Z",
+    "modifiedDateTime": null,
+    "conditions": {
+     "clientAppTypes": [
+      "all"
+     ],
+     "applications": {
+      "includeApplications": [
+       "All"
+      ],
+      "excludeApplications": []
+     },
+     "users": {
+      "includeUsers": [
+       "All"
+      ],
+      "excludeUsers": [],
+      "includeGroups": [],
+      "excludeGroups": [],
+      "includeRoles": [],
+      "excludeRoles": [],
+      "includeGuestsOrExternalUsers": null,
+      "excludeGuestsOrExternalUsers": null
+     },
+     "locations": null,
+     "platforms": null,
+     "devices": null,
+     "clientApplications": null
+    },
+    "grantControls": {
+     "operator": "OR",
+     "builtInControls": [
+      "mfa"
+     ],
+     "authenticationStrength": null
+    },
+    "sessionControls": null
+   }
+  ],
+  "namedLocations": [
+   {
+    "@odata.type": "#microsoft.graph.ipNamedLocation",
+    "id": "00000000-0000-4000-8000-00000000012c",
+    "displayName": "Head office",
+    "isTrusted": true,
+    "createdDateTime": "2024-05-06T08:00:00Z",
+    "modifiedDateTime": "2024-05-06T08:00:00Z",
+    "ipRanges": [
+     {
+      "@odata.type": "#microsoft.graph.iPv4CidrRange",
+      "cidrAddress": "203.0.113.0/28"
+     }
+    ]
+   },
+   {
+    "@odata.type": "#microsoft.graph.ipNamedLocation",
+    "id": "00000000-0000-4000-8000-00000000012d",
+    "displayName": "Old data centre",
+    "isTrusted": true,
+    "createdDateTime": "2024-05-06T08:00:00Z",
+    "modifiedDateTime": "2024-05-06T08:00:00Z",
+    "ipRanges": [
+     {
+      "@odata.type": "#microsoft.graph.iPv4CidrRange",
+      "cidrAddress": "198.18.0.0/15"
+     }
+    ]
+   }
+  ],
+  "authenticationMethods": [
+   {
+    "id": "authenticationMethodsPolicy",
+    "registrationEnforcement": {
+     "authenticationMethodsRegistrationCampaign": {
+      "state": "enabled",
+      "snoozeDurationInDays": 1,
+      "excludeTargets": [],
+      "includeTargets": [
+       {
+        "targetType": "group",
+        "id": "all_users"
+       }
+      ]
+     }
+    },
+    "authenticationMethodConfigurations": [
+     {
+      "id": "Fido2",
+      "state": "enabled",
+      "excludeTargets": [
+       {
+        "id": "00000000-0000-4000-8000-0000000000cd",
+        "targetType": "group"
+       }
+      ],
+      "includeTargets": [
+       {
+        "targetType": "group",
+        "id": "all_users"
+       }
+      ]
+     },
+     {
+      "id": "MicrosoftAuthenticator",
+      "state": "enabled",
+      "excludeTargets": [],
+      "includeTargets": [
+       {
+        "targetType": "group",
+        "id": "all_users"
+       }
+      ]
+     },
+     {
+      "id": "Sms",
+      "state": "enabled",
+      "excludeTargets": [],
+      "includeTargets": [
+       {
+        "targetType": "group",
+        "id": "all_users"
+       }
+      ]
+     },
+     {
+      "id": "Voice",
+      "state": "disabled",
+      "excludeTargets": [],
+      "includeTargets": [
+       {
+        "targetType": "group",
+        "id": "all_users"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "roleDefinitions": [
+   {
+    "id": "62e90394-69f5-4237-9190-012177145e10",
+    "templateId": "62e90394-69f5-4237-9190-012177145e10",
+    "displayName": "Global Administrator",
+    "isBuiltIn": true,
+    "isPrivileged": true
+   },
+   {
+    "id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "templateId": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "displayName": "User Administrator",
+    "isBuiltIn": true,
+    "isPrivileged": true
+   },
+   {
+    "id": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "templateId": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "displayName": "Exchange Administrator",
+    "isBuiltIn": true,
+    "isPrivileged": true
+   },
+   {
+    "id": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+    "templateId": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+    "displayName": "Privileged Role Administrator",
+    "isBuiltIn": true,
+    "isPrivileged": true
+   },
+   {
+    "id": "69091246-20e8-4a56-aa4d-066075b2a7a8",
+    "templateId": "69091246-20e8-4a56-aa4d-066075b2a7a8",
+    "displayName": "Teams Administrator",
+    "isBuiltIn": true,
+    "isPrivileged": false
+   },
+   {
+    "id": "88d8e3e3-8f55-4a1e-953a-9b9898b8876b",
+    "templateId": "88d8e3e3-8f55-4a1e-953a-9b9898b8876b",
+    "displayName": "Directory Readers",
+    "isBuiltIn": true,
+    "isPrivileged": false
+   }
+  ],
+  "roleAssignments": [],
+  "activeRoles": [
+   {
+    "id": "2b8feb2c-9bb3-55e7-961b-e735018716cb",
+    "principalId": "00000000-0000-4000-8000-000000000001",
+    "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+    "directoryScopeId": "/",
+    "startDateTime": "2024-03-04T09:00:00Z",
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   },
+   {
+    "id": "cba7e6ff-cd6e-5c7e-b2c3-98ce7659b2de",
+    "principalId": "00000000-0000-4000-8000-000000000004",
+    "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+    "directoryScopeId": "/",
+    "startDateTime": null,
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   },
+   {
+    "id": "5fdfafeb-9237-5b36-a299-43b657841020",
+    "principalId": "00000000-0000-4000-8000-000000000005",
+    "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+    "directoryScopeId": "/",
+    "startDateTime": null,
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   },
+   {
+    "id": "050d177a-da88-5a0a-ad33-cb8bee4c88c4",
+    "principalId": "00000000-0000-4000-8000-000000000009",
+    "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "directoryScopeId": "/",
+    "startDateTime": "2025-04-14T10:00:00Z",
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   },
+   {
+    "id": "e03982e2-2c25-5e2d-a8ed-3449c05e6c76",
+    "principalId": "00000000-0000-4000-8000-000000000002",
+    "roleDefinitionId": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "directoryScopeId": "/",
+    "startDateTime": "2026-12-28T07:00:00Z",
+    "endDateTime": "2027-01-04T15:00:00Z",
+    "assignmentType": "Activated",
+    "memberType": "Direct"
+   },
+   {
+    "id": "099b39b3-084d-56d7-8df4-fc61c94362e2",
+    "principalId": "00000000-0000-4000-8000-0000000001f8",
+    "roleDefinitionId": "88d8e3e3-8f55-4a1e-953a-9b9898b8876b",
+    "directoryScopeId": "/",
+    "startDateTime": null,
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   }
+  ],
+  "eligibleRoles": [
+   {
+    "id": "e03982e2-2c25-5e2d-a8ed-3449c05e6c76",
+    "principalId": "00000000-0000-4000-8000-000000000002",
+    "roleDefinitionId": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "directoryScopeId": "/",
+    "startDateTime": "2025-09-01T08:00:00Z",
+    "endDateTime": null,
+    "assignmentType": "Assigned",
+    "memberType": "Direct"
+   }
+  ],
+  "rolePolicies": [
+   {
+    "id": "p-62e90394-69f5-4237-9190-012177145e10",
+    "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10",
+    "scopeId": "/",
+    "scopeType": "DirectoryRole",
+    "policy": {
+     "id": "x",
+     "rules": [
+      {
+       "id": "Expiration_EndUser_Assignment",
+       "isExpirationRequired": true,
+       "maximumDuration": "PT4H"
+      },
+      {
+       "id": "Enablement_EndUser_Assignment",
+       "enabledRules": [
+        "MultiFactorAuthentication",
+        "Justification"
+       ]
+      },
+      {
+       "id": "AuthenticationContext_EndUser_Assignment",
+       "isEnabled": false,
+       "claimValue": ""
+      }
+     ]
+    }
+   },
+   {
+    "id": "p-e8611ab8-c189-46e8-94e1-60213ab1f814",
+    "roleDefinitionId": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+    "scopeId": "/",
+    "scopeType": "DirectoryRole",
+    "policy": {
+     "id": "x",
+     "rules": [
+      {
+       "id": "Expiration_EndUser_Assignment",
+       "isExpirationRequired": true,
+       "maximumDuration": "PT4H"
+      },
+      {
+       "id": "Enablement_EndUser_Assignment",
+       "enabledRules": [
+        "MultiFactorAuthentication",
+        "Justification"
+       ]
+      },
+      {
+       "id": "AuthenticationContext_EndUser_Assignment",
+       "isEnabled": false,
+       "claimValue": ""
+      }
+     ]
+    }
+   },
+   {
+    "id": "p-29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "roleDefinitionId": "29232cdf-9323-42fd-ade2-1d097af3e4de",
+    "scopeId": "/",
+    "scopeType": "DirectoryRole",
+    "policy": {
+     "id": "x",
+     "rules": [
+      {
+       "id": "Expiration_EndUser_Assignment",
+       "isExpirationRequired": true,
+       "maximumDuration": "PT8H"
+      },
+      {
+       "id": "Enablement_EndUser_Assignment",
+       "enabledRules": [
+        "Justification"
+       ]
+      },
+      {
+       "id": "AuthenticationContext_EndUser_Assignment",
+       "isEnabled": false,
+       "claimValue": ""
+      }
+     ]
+    }
+   },
+   {
+    "id": "p-fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+    "scopeId": "/",
+    "scopeType": "DirectoryRole",
+    "policy": {
+     "id": "x",
+     "rules": [
+      {
+       "id": "Expiration_EndUser_Assignment",
+       "isExpirationRequired": true,
+       "maximumDuration": "P1D"
+      },
+      {
+       "id": "Enablement_EndUser_Assignment",
+       "enabledRules": [
+        "MultiFactorAuthentication"
+       ]
+      },
+      {
+       "id": "AuthenticationContext_EndUser_Assignment",
+       "isEnabled": false,
+       "claimValue": ""
+      }
+     ]
+    }
+   },
+   {
+    "id": "p-69091246-20e8-4a56-aa4d-066075b2a7a8",
+    "roleDefinitionId": "69091246-20e8-4a56-aa4d-066075b2a7a8",
+    "scopeId": "/",
+    "scopeType": "DirectoryRole",
+    "policy": {
+     "id": "x",
+     "rules": [
+      {
+       "id": "Expiration_EndUser_Assignment",
+       "isExpirationRequired": true,
+       "maximumDuration": "PT8H"
+      },
+      {
+       "id": "Enablement_EndUser_Assignment",
+       "enabledRules": []
+      },
+      {
+       "id": "AuthenticationContext_EndUser_Assignment",
+       "isEnabled": false,
+       "claimValue": ""
+      }
+     ]
+    }
+   }
+  ],
+  "servicePrincipals": [
+   {
+    "id": "00000000-0000-4000-8000-0000000001f4",
+    "appId": "00000000-0000-4000-8000-000000000190",
+    "displayName": "Mailbox backup",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "00000000-0000-4000-8000-000000000384"
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000001f5",
+    "appId": "00000000-0000-4000-8000-000000000191",
+    "displayName": "CRM",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "00000000-0000-4000-8000-000000000384"
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000001f6",
+    "appId": "00000000-0000-4000-8000-000000000192",
+    "displayName": "Onboarding script",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "00000000-0000-4000-8000-000000000384"
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000001f7",
+    "appId": "00000003-0000-0000-c000-000000000000",
+    "displayName": "Microsoft Graph",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a"
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000001f8",
+    "appId": "00000014-0000-0000-c000-000000000000",
+    "displayName": "Microsoft.Azure.SyncFabric",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a"
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000001f9",
+    "appId": "08e18876-6177-487e-b8b5-cf950c1e598c",
+    "displayName": "SharePoint Online Web Client Extensibility",
+    "accountEnabled": true,
+    "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a"
+   }
+  ],
+  "applications": [
+   {
+    "id": "00000000-0000-4000-8000-000000000258",
+    "appId": "00000000-0000-4000-8000-000000000190",
+    "displayName": "Mailbox backup",
+    "passwordCredentials": [
+     {
+      "keyId": "00000000-0000-4000-8000-0000000002bc",
+      "displayName": "backup",
+      "startDateTime": "2022-02-01T00:00:00Z",
+      "endDateTime": "2099-12-31T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000259",
+    "appId": "00000000-0000-4000-8000-000000000191",
+    "displayName": "CRM",
+    "passwordCredentials": [
+     {
+      "keyId": "00000000-0000-4000-8000-0000000002bd",
+      "displayName": "2026",
+      "startDateTime": "2026-06-01T00:00:00Z",
+      "endDateTime": "2027-06-01T00:00:00Z"
+     }
+    ]
+   }
+  ],
+  "permissionGrants": [
+   {
+    "clientId": "00000000-0000-4000-8000-0000000001f5",
+    "consentType": "AllPrincipals",
+    "resourceId": "00000000-0000-4000-8000-0000000001f7",
+    "scope": "User.Read Mail.ReadWrite Files.Read.All offline_access"
+   },
+   {
+    "clientId": "00000000-0000-4000-8000-0000000001f9",
+    "consentType": "AllPrincipals",
+    "resourceId": "00000000-0000-4000-8000-0000000001f7",
+    "scope": "Files.ReadWrite.All"
+   }
+  ],
+  "graphPermissions": [
+   {
+    "id": "00000000-0000-4000-8000-0000000001f7",
+    "appRoles": [
+     {
+      "id": "810c84a8-4a9e-49e6-bf7d-12d183f40d01",
+      "value": "Mail.Read"
+     },
+     {
+      "id": "9e3f62cf-ca93-4989-b6ce-bf83c28f9fe8",
+      "value": "RoleManagement.ReadWrite.Directory"
+     },
+     {
+      "id": "df021288-bdef-4463-88db-98f22de89214",
+      "value": "User.Read.All"
+     }
+    ]
+   }
+  ],
+  "appAssignments": [
+   {
+    "principalId": "00000000-0000-4000-8000-0000000001f4",
+    "appRoleId": "810c84a8-4a9e-49e6-bf7d-12d183f40d01",
+    "resourceId": "00000000-0000-4000-8000-0000000001f7",
+    "createdDateTime": "2022-02-01T09:00:00Z"
+   },
+   {
+    "principalId": "00000000-0000-4000-8000-0000000001f6",
+    "appRoleId": "9e3f62cf-ca93-4989-b6ce-bf83c28f9fe8",
+    "resourceId": "00000000-0000-4000-8000-0000000001f7",
+    "createdDateTime": "2025-07-08T09:00:00Z"
+   },
+   {
+    "principalId": "00000000-0000-4000-8000-0000000001f6",
+    "appRoleId": "df021288-bdef-4463-88db-98f22de89214",
+    "resourceId": "00000000-0000-4000-8000-0000000001f7",
+    "createdDateTime": "2025-07-08T09:00:00Z"
+   }
+  ],
+  "groups": [
+   {
+    "id": "00000000-0000-4000-8000-0000000000c8",
+    "displayName": "CA-Exclude-MFA",
+    "membershipRule": null,
+    "isAssignableToRole": null,
+    "onPremisesSyncEnabled": true
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000000c9",
+    "displayName": "CA-Emergency-Access",
+    "membershipRule": null,
+    "isAssignableToRole": true,
+    "onPremisesSyncEnabled": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000000ca",
+    "displayName": "VPN pilot 2024",
+    "membershipRule": null,
+    "isAssignableToRole": null,
+    "onPremisesSyncEnabled": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-0000000000cd",
+    "displayName": "Board members",
+    "membershipRule": null,
+    "isAssignableToRole": null,
+    "onPremisesSyncEnabled": null
+   }
+  ],
+  "groupLinks": [
+   {
+    "groupId": "00000000-0000-4000-8000-0000000000c8",
+    "members": [
+     "00000000-0000-4000-8000-000000000002",
+     "00000000-0000-4000-8000-000000000014",
+     "00000000-0000-4000-8000-000000000015",
+     "00000000-0000-4000-8000-000000000016",
+     "00000000-0000-4000-8000-000000000017",
+     "00000000-0000-4000-8000-000000000018",
+     "00000000-0000-4000-8000-000000000019",
+     "00000000-0000-4000-8000-00000000001a",
+     "00000000-0000-4000-8000-00000000001b",
+     "00000000-0000-4000-8000-00000000001c",
+     "00000000-0000-4000-8000-00000000001d",
+     "00000000-0000-4000-8000-00000000001e",
+     "00000000-0000-4000-8000-00000000001f",
+     "00000000-0000-4000-8000-000000000020",
+     "00000000-0000-4000-8000-000000000021",
+     "00000000-0000-4000-8000-000000000008"
+    ]
+   },
+   {
+    "groupId": "00000000-0000-4000-8000-0000000000c9",
+    "members": [
+     "00000000-0000-4000-8000-000000000004",
+     "00000000-0000-4000-8000-000000000005"
+    ]
+   },
+   {
+    "groupId": "00000000-0000-4000-8000-0000000000ca",
+    "members": []
+   },
+   {
+    "groupId": "00000000-0000-4000-8000-0000000000cd",
+    "members": [
+     "00000000-0000-4000-8000-000000000022",
+     "00000000-0000-4000-8000-000000000023",
+     "00000000-0000-4000-8000-000000000024",
+     "00000000-0000-4000-8000-000000000025"
+    ]
+   }
+  ],
+  "directoryAudits": [
+   {
+    "activityDateTime": "2026-12-18T14:02:00Z",
+    "activityDisplayName": "Update conditional access policy",
+    "loggedByService": "Conditional Access",
+    "initiatedBy": {
+     "user": {
+      "userPrincipalName": "lynne.robbins@contoso.example"
+     },
+     "app": null
+    },
+    "targetResources": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "displayName": "Require MFA for everybody",
+      "type": "Policy",
+      "modifiedProperties": [
+       {
+        "displayName": "ConditionalAccessPolicy",
+        "oldValue": "{\"conditions\":{\"users\":{\"excludeUsers\":[\"00000000-0000-4000-8000-000000000006\"]}}}",
+        "newValue": "{\"conditions\":{\"users\":{\"excludeUsers\":[\"00000000-0000-4000-8000-000000000006\",\"00000000-0000-4000-8000-000000000001\"]}}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "activityDateTime": "2026-12-09T10:00:00Z",
+    "activityDisplayName": "Add member to group",
+    "loggedByService": "Core Directory",
+    "initiatedBy": {
+     "user": {
+      "userPrincipalName": "helpdesk@contoso.example"
+     },
+     "app": null
+    },
+    "targetResources": [
+     {
+      "id": "00000000-0000-4000-8000-000000000020",
+      "displayName": null,
+      "type": "User",
+      "modifiedProperties": []
+     },
+     {
+      "id": "00000000-0000-4000-8000-0000000000c8",
+      "displayName": null,
+      "type": "Group",
+      "modifiedProperties": []
+     }
+    ]
+   },
+   {
+    "activityDateTime": "2026-12-22T11:30:00Z",
+    "activityDisplayName": "Add member to group",
+    "loggedByService": "Core Directory",
+    "initiatedBy": {
+     "user": {
+      "userPrincipalName": "helpdesk@contoso.example"
+     },
+     "app": null
+    },
+    "targetResources": [
+     {
+      "id": "00000000-0000-4000-8000-000000000021",
+      "displayName": null,
+      "type": "User",
+      "modifiedProperties": []
+     },
+     {
+      "id": "00000000-0000-4000-8000-0000000000c8",
+      "displayName": null,
+      "type": "Group",
+      "modifiedProperties": []
+     }
+    ]
+   }
+  ],
+  "exclusionUse": [
+   {
+    "userId": "00000000-0000-4000-8000-000000000001",
+    "days": 10,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 41,
+      "single": 38,
+      "last": "2027-01-03"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000006",
+    "days": 14,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 1310,
+      "single": 1310,
+      "last": "2027-01-04"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000007",
+    "days": 0,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000004",
+    "days": 0,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000005",
+    "days": 0,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000002",
+    "days": 9,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 18,
+      "single": 12,
+      "last": "2027-01-03"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000014",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000015",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000016",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000017",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000018",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000019",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001a",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001b",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001c",
+    "days": 8,
+    "policies": [
+     {
+      "id": "00000000-0000-4000-8000-000000000064",
+      "count": 20,
+      "single": 9,
+      "last": "2027-01-02"
+     }
+    ]
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001d",
+    "days": 7,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001e",
+    "days": 7,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-00000000001f",
+    "days": 7,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000020",
+    "days": 7,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000021",
+    "days": 7,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000022",
+    "days": 8,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000023",
+    "days": 8,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000024",
+    "days": 8,
+    "policies": []
+   },
+   {
+    "userId": "00000000-0000-4000-8000-000000000025",
+    "days": 8,
+    "policies": []
+   }
+  ]
+ },
+ "failed": {
+  "partners": "access denied: your account lacks a role, or the permission was not granted"
+ }
+}
