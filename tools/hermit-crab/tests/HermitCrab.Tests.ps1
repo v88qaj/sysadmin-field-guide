@@ -63,6 +63,17 @@ Describe 'Accounts that must not be touched' {
         Get-Title (& $facts ([pscustomobject]@{ name = 'B'; state = 'enabled'; excluded = $false; included = $false; excludedByGroup = $false })) 'stop' | Should -BeNullOrEmpty
         Get-Title (& $facts ([pscustomobject]@{ name = 'B'; state = 'disabled'; excluded = $false; included = $false; excludedByGroup = $false })) 'stop' | Should -Be 'This looks like an emergency access account'
     }
+    It 'a Global Administrator that nobody uses, where no policy gives it away' {
+        $role = @([pscustomobject]@{ role = 'Global Administrator'; template = $CrabGlobalAdmin; scope = '/'; viaGroup = $false; others = @((New-Person 'Bob'), (New-Person 'Eve')) })
+        Get-Title (New-Fact @{ roles = $role; signIns = @(); silentSignIns = @() }) 'stop' | Should -Be 'This could be an emergency access account'
+        Get-Title (New-Fact @{ roles = $role; signIns = @(New-Use @{}); silentSignIns = @() }) 'stop' | Should -BeNullOrEmpty
+        Get-Title (New-Fact @{ roles = $role }) 'stop' | Should -BeNullOrEmpty     # the sign-ins could not be read
+    }
+    It 'warns when a single Global Administrator would remain' {
+        $facts = { param($Others) New-Fact @{ roles = @([pscustomobject]@{ role = 'Global Administrator'; template = $CrabGlobalAdmin; scope = '/'; viaGroup = $false; others = $Others }) } }
+        Get-Title (& $facts @(New-Person)) 'orphan' | Should -Be 'Only one Global Administrator would remain'
+        Get-Title (& $facts @((New-Person 'Bob'), (New-Person 'Eve'))) 'orphan' | Should -BeNullOrEmpty
+    }
     It 'the account that synchronises Active Directory' {
         $facts = New-Fact @{ roles = @([pscustomobject]@{ role = 'Directory Synchronization Accounts'; template = $CrabSyncRole; scope = '/'; viaGroup = $false; others = @() }) } @{ userPrincipalName = 'x@contoso.com' }
         @(Get-Title $facts 'stop') | Should -Contain 'This account synchronises Active Directory with Entra ID'

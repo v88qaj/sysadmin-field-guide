@@ -270,10 +270,20 @@ function Get-CrabFinding($F) {
         New-CrabFinding 'stop' 'This looks like an emergency access account' "It is a Global Administrator, and every active Conditional Access policy leaves it out ($($excluded.Count))." 'Ask who looks after emergency access before you touch it.' @()
     }
 
+    elseif ($global -and $u.accountEnabled -ne $false -and $F.PSObject.Properties['signIns'] -and $F.PSObject.Properties['silentSignIns'] -and -not (& $has 'signIns') -and -not (& $has 'silentSignIns')) {
+        # Without policies that leave it out, silence is the only sign of an account kept for emergencies
+        New-CrabFinding 'stop' 'This could be an emergency access account' "It is a Global Administrator, and nobody signed in with it during the last $($F.days) days." 'Ask who looks after emergency access before you touch it.' @()
+    }
+
     # --- Roles
     $sole = @()
     foreach ($r in $roles | Sort-Object role -Unique) {
-        if (-not (Test-CrabKnown $r) -or (& $active $r)) { continue }
+        if (-not (Test-CrabKnown $r)) { continue }
+        $rest = @(& $active $r)
+        if ($r.template -eq $CrabGlobalAdmin -and $rest.Count -eq 1 -and $rest[0].type -ne 'group') {
+            New-CrabFinding 'orphan' 'Only one Global Administrator would remain' 'If that account is locked out, nobody can manage the tenant.' 'Keep at least two, one of them for emergencies.' ($rest | ForEach-Object { $_.name })
+        }
+        if ($rest) { continue }
         if ($r.template -ne $CrabGlobalAdmin) { $sole += $r.role; continue }
         $detail = if (@($r.others)) { 'The other holders are disabled accounts or applications.' } else { 'Nobody else holds the role permanently.' }
         New-CrabFinding 'stop' 'This is the last active Global Administrator' $detail 'Give the role to another account, and sign in with it once, before you disable this one.' @()
